@@ -1,0 +1,549 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Tugas EVD TM 5},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Tugas EVD TM 5}
+\author{}
+\date{\vspace{-2.5em}2025-09-17}
+
+\begin{document}
+\maketitle
+
+\#Scatter Plot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(CPS85, }\AttributeTok{package =} \StringTok{\textquotesingle{}mosaicData\textquotesingle{}}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\AttributeTok{x =}\NormalTok{ CPS85}\SpecialCharTok{$}\NormalTok{exper, }\AttributeTok{y =}\NormalTok{ CPS85}\SpecialCharTok{$}\NormalTok{wage, }\AttributeTok{xlab=}\StringTok{"Experience"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Wage"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Scatterplot Experience vs Wage"}\NormalTok{, }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{50}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-1-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{s1 }\OtherTok{=} \FunctionTok{which}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{sex }\SpecialCharTok{==} \StringTok{"M"}\NormalTok{)}
+\NormalTok{s2 }\OtherTok{=} \FunctionTok{which}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{sex }\SpecialCharTok{==} \StringTok{"F"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper[s1], CPS85}\SpecialCharTok{$}\NormalTok{wage[s1],}
+     \AttributeTok{xlim =} \FunctionTok{range}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper),}
+     \AttributeTok{ylim =} \FunctionTok{range}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{wage),}
+     \AttributeTok{xlab =} \StringTok{\textquotesingle{}Experience\textquotesingle{}}\NormalTok{, }\AttributeTok{ylab =}\StringTok{\textquotesingle{}Wage\textquotesingle{}}\NormalTok{, }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{)}
+
+\FunctionTok{points}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper[s2], CPS85}\SpecialCharTok{$}\NormalTok{wage[s2], }\AttributeTok{pch=}\DecValTok{2}\NormalTok{, }\AttributeTok{col=}\StringTok{"red"}\NormalTok{)}
+
+\CommentTok{\#menambahan legenda}
+\FunctionTok{legend}\NormalTok{(}\StringTok{\textquotesingle{}topright\textquotesingle{}}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Male\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Female\textquotesingle{}}\NormalTok{), }\AttributeTok{pch=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{),}
+       \AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}blue\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{), }\AttributeTok{title =} \StringTok{\textquotesingle{}Sex\textquotesingle{}}\NormalTok{)}
+
+\CommentTok{\#menambahkan garis}
+\FunctionTok{lines}\NormalTok{(}\FunctionTok{range}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper),}\FunctionTok{c}\NormalTok{(}\DecValTok{9}\NormalTok{,}\DecValTok{9}\NormalTok{),}\AttributeTok{lty=}\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-2-1.pdf}}
+
+\#Scatter Plot Matrix
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(iris)}
+\FunctionTok{pairs}\NormalTok{(iris[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{], }\AttributeTok{col=}\NormalTok{iris}\SpecialCharTok{$}\NormalTok{Species, }\AttributeTok{main=}\StringTok{"Pairs Plot of Iris Data"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(iris)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{0}\NormalTok{), }\AttributeTok{xpd =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{pairs}\NormalTok{(iris[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{], }\AttributeTok{col=}\NormalTok{iris}\SpecialCharTok{$}\NormalTok{Species, }\AttributeTok{main=}\StringTok{"Pairs Plot of Iris Data"}\NormalTok{)}
+
+\FunctionTok{legend}\NormalTok{(}\StringTok{\textquotesingle{}topleft\textquotesingle{}}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Setosa\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}virginica\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}versicolor\textquotesingle{}}\NormalTok{), }\AttributeTok{pch =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{),}
+       \AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}black\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}green\textquotesingle{}}\NormalTok{), }\AttributeTok{title =} \StringTok{\textquotesingle{}Species\textquotesingle{}}\NormalTok{,}\AttributeTok{cex=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{horiz =} \ConstantTok{TRUE}\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-4-1.pdf}}
+interpretasi : dari pola scatter plot tersebut. spesies Setosa sangat
+terpisah dari dua spsies lainnya
+
+\#Line Plot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(gapminder, }\AttributeTok{package =} \StringTok{"gapminder"}\NormalTok{)}
+\NormalTok{gapmind }\OtherTok{=} \FunctionTok{filter}\NormalTok{(gapminder, gapminder}\SpecialCharTok{$}\NormalTok{country }\SpecialCharTok{==} \StringTok{"United States"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\AttributeTok{x=}\NormalTok{gapmind}\SpecialCharTok{$}\NormalTok{year, }\AttributeTok{y=}\NormalTok{gapmind}\SpecialCharTok{$}\NormalTok{lifeExp, }\AttributeTok{xlab =} \StringTok{"Year"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Life Expectancy}
+\StringTok{(years)"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Life Expectancy in United States"}\NormalTok{, }\AttributeTok{col =} \StringTok{"magenta"}\NormalTok{, }\AttributeTok{type =}\StringTok{"o"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-5-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y\_axis }\OtherTok{\textless{}{-}} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}
+\FunctionTok{plot}\NormalTok{(y\_axis, }\AttributeTok{main=}\StringTok{"Line Plot"}\NormalTok{, }\AttributeTok{xlab=}\StringTok{"index"}\NormalTok{,}
+     \AttributeTok{ylab=}\StringTok{"Y"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{10}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-6-1.pdf}}
+perbedaan : plot pertama memiliki garis dan berwarna pink, sedangkan
+plot kedua tidak memiliki garis dan tidak berwarna
+
+\#Bar Chart
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Marriage, }\AttributeTok{package=}\StringTok{"mosaicData"}\NormalTok{)}
+\NormalTok{count\_race }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{race)}
+\FunctionTok{barplot}\NormalTok{(count\_race, }\AttributeTok{main =} \StringTok{"Participants by race"}\NormalTok{,}
+ \AttributeTok{names.arg =} \FunctionTok{c}\NormalTok{(}\StringTok{"American}
+\StringTok{Indian"}\NormalTok{,}\StringTok{"Black"}\NormalTok{,}\StringTok{"Hispanic"}\NormalTok{,}\StringTok{"White"}\NormalTok{), }\AttributeTok{ylab=}\StringTok{"Frequency"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-7-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Marriage, }\AttributeTok{package=}\StringTok{"mosaicData"}\NormalTok{)}
+\NormalTok{count\_officialTitle }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{officialTitle)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{8}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\#adjust margins}
+\FunctionTok{barplot}\NormalTok{(count\_officialTitle, }\AttributeTok{main=}\StringTok{"Marriages by}
+\StringTok{officiate"}\NormalTok{,}
+\AttributeTok{names.arg=}\FunctionTok{c}\NormalTok{(}\StringTok{"Reverend"}\NormalTok{,}\StringTok{"Pastor"}\NormalTok{,}\StringTok{"Minister"}\NormalTok{,}\StringTok{"Marriage}
+\StringTok{Official"}\NormalTok{,}\StringTok{"Elder"}\NormalTok{,}\StringTok{"Circuit Judge"}\NormalTok{,}\StringTok{"Chief}
+\StringTok{Clerk"}\NormalTok{,}\StringTok{"Catholic Priest"}\NormalTok{,}\StringTok{"Bishop"}\NormalTok{), }\AttributeTok{horiz=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{las=}\DecValTok{1}\NormalTok{,}
+\AttributeTok{xlim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{50}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-8-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Marriage, }\AttributeTok{package=}\StringTok{"mosaicData"}\NormalTok{)}
+\NormalTok{count\_officialTitle }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{officialTitle)}
+\NormalTok{sorted\_titles }\OtherTok{\textless{}{-}} \FunctionTok{sort}\NormalTok{(count\_officialTitle, }\AttributeTok{decreasing =} \ConstantTok{FALSE}\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{8}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{2}\NormalTok{)) }\CommentTok{\#adjust margins}
+\FunctionTok{barplot}\NormalTok{(sorted\_titles, }\AttributeTok{main=}\StringTok{"Marriages by}
+\StringTok{officiate"}\NormalTok{,}
+\AttributeTok{horiz=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{las=}\DecValTok{1}\NormalTok{,}
+\AttributeTok{xlim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{50}\NormalTok{), }\AttributeTok{xlab =} \StringTok{"Marriages"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Title"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-9-1.pdf}}
+\#Stacked Bar Chart
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{data}\NormalTok{(mpg)}
+\NormalTok{g }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(mpg}\SpecialCharTok{$}\NormalTok{class)}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(mpg}\SpecialCharTok{$}\NormalTok{drv)}
+\NormalTok{tabl }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(x, g)}
+\FunctionTok{barplot}\NormalTok{(tabl,}\AttributeTok{las=}\DecValTok{2}\NormalTok{,}\AttributeTok{ylab=}\StringTok{"Count"}\NormalTok{,}\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"Blue"}\NormalTok{, }\StringTok{"Green"}\NormalTok{,}
+\StringTok{"Orange"}\NormalTok{), }\AttributeTok{legend.text =} \FunctionTok{rownames}\NormalTok{(tabl), }\AttributeTok{args.legend =}
+\FunctionTok{list}\NormalTok{(}\AttributeTok{x =} \StringTok{"topleft"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-10-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colors }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"brown"}\NormalTok{)}
+\NormalTok{months }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Mar"}\NormalTok{,}\StringTok{"Apr"}\NormalTok{,}\StringTok{"May"}\NormalTok{,}\StringTok{"Jun"}\NormalTok{,}\StringTok{"Jul"}\NormalTok{)}
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"East"}\NormalTok{,}\StringTok{"West"}\NormalTok{,}\StringTok{"North"}\NormalTok{)}
+\NormalTok{Values }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{11}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{4}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{7}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{12}\NormalTok{,}\DecValTok{5}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{11}\NormalTok{),}
+\AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{5}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{barplot}\NormalTok{(Values, }\AttributeTok{main =} \StringTok{"total revenue"}\NormalTok{, }\AttributeTok{names.arg =}
+\NormalTok{months, }\AttributeTok{xlab =} \StringTok{"month"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"revenue"}\NormalTok{, }\AttributeTok{col =}\NormalTok{ colors)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, regions, }\AttributeTok{cex =}\NormalTok{ .}\DecValTok{7}\NormalTok{, }\AttributeTok{fill =}\NormalTok{ colors)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-11-1.pdf}}
+\#Grouped Bar Chart
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colors }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"brown"}\NormalTok{)}
+\NormalTok{months }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Mar"}\NormalTok{,}\StringTok{"Apr"}\NormalTok{,}\StringTok{"May"}\NormalTok{,}\StringTok{"Jun"}\NormalTok{,}\StringTok{"Jul"}\NormalTok{)}
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"East"}\NormalTok{,}\StringTok{"West"}\NormalTok{,}\StringTok{"North"}\NormalTok{)}
+
+\NormalTok{Values }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{11}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{4}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{7}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{12}\NormalTok{,}\DecValTok{5}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{11}\NormalTok{),}
+\AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{5}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{barplot}\NormalTok{(Values, }\AttributeTok{main =} \StringTok{"total revenue"}\NormalTok{, }\AttributeTok{names.arg =}
+\NormalTok{months, }\AttributeTok{xlab =} \StringTok{"month"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"revenue"}\NormalTok{, }\AttributeTok{col =}\NormalTok{ colors,}
+\AttributeTok{beside =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, regions, }\AttributeTok{cex =}\NormalTok{ .}\DecValTok{7}\NormalTok{, }\AttributeTok{fill =}\NormalTok{ colors)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-12-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colors }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"brown"}\NormalTok{)}
+\NormalTok{months }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Mar"}\NormalTok{,}\StringTok{"Apr"}\NormalTok{,}\StringTok{"May"}\NormalTok{,}\StringTok{"Jun"}\NormalTok{,}\StringTok{"Jul"}\NormalTok{)}
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"East"}\NormalTok{,}\StringTok{"West"}\NormalTok{,}\StringTok{"North"}\NormalTok{)}
+
+\NormalTok{Values }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{11}\NormalTok{,}\DecValTok{9}\NormalTok{,}\DecValTok{4}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{7}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{12}\NormalTok{,}\DecValTok{5}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{11}\NormalTok{),}
+\AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{5}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{bp }\OtherTok{\textless{}{-}} \FunctionTok{barplot}\NormalTok{(Values, }\AttributeTok{main =} \StringTok{"total revenue"}\NormalTok{, }\AttributeTok{names.arg =}
+\NormalTok{months, }\AttributeTok{xlab =} \StringTok{"month"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"revenue"}\NormalTok{, }\AttributeTok{col =}\NormalTok{ colors,}
+\AttributeTok{beside =} \ConstantTok{TRUE}\NormalTok{)}
+
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, regions, }\AttributeTok{cex =}\NormalTok{ .}\DecValTok{7}\NormalTok{, }\AttributeTok{fill =}\NormalTok{ colors)}
+
+\FunctionTok{text}\NormalTok{(}\AttributeTok{x =}\NormalTok{ bp, }\AttributeTok{y =}\NormalTok{ Values, }\AttributeTok{label =}\NormalTok{ Values, }\AttributeTok{pos =} \DecValTok{3}\NormalTok{, }\AttributeTok{cex =} \FloatTok{0.8}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-13-1.pdf}}
+\#Segmented Bar Chart
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colors }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"brown"}\NormalTok{)}
+\NormalTok{months }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Mar"}\NormalTok{,}\StringTok{"Apr"}\NormalTok{,}\StringTok{"May"}\NormalTok{,}\StringTok{"Jun"}\NormalTok{,}\StringTok{"Jul"}\NormalTok{)}
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"East"}\NormalTok{,}\StringTok{"West"}\NormalTok{,}\StringTok{"North"}\NormalTok{)}
+\NormalTok{Values }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}
+ \FloatTok{0.3}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}
+\FloatTok{0.5}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.6}\NormalTok{),}
+ \AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{5}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{barplot}\NormalTok{(Values, }\AttributeTok{main =} \StringTok{"total revenue"}\NormalTok{, }\AttributeTok{names.arg =}
+\NormalTok{months, }\AttributeTok{xlab =} \StringTok{"month"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"revenue"}\NormalTok{, }\AttributeTok{col =}\NormalTok{ colors)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, regions, }\AttributeTok{cex =}\NormalTok{ .}\DecValTok{7}\NormalTok{, }\AttributeTok{fill =}\NormalTok{ colors)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-14-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colors }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"brown"}\NormalTok{)}
+\NormalTok{months }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Mar"}\NormalTok{,}\StringTok{"Apr"}\NormalTok{,}\StringTok{"May"}\NormalTok{,}\StringTok{"Jun"}\NormalTok{,}\StringTok{"Jul"}\NormalTok{)}
+\NormalTok{regions }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"East"}\NormalTok{,}\StringTok{"West"}\NormalTok{,}\StringTok{"North"}\NormalTok{)}
+\NormalTok{Values }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}
+ \FloatTok{0.3}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.5}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}
+\FloatTok{0.5}\NormalTok{,}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.3}\NormalTok{,}\FloatTok{0.6}\NormalTok{),}
+ \AttributeTok{nrow =} \DecValTok{3}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{5}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{ bp }\OtherTok{\textless{}{-}} \FunctionTok{barplot}\NormalTok{(Values, }\AttributeTok{main =} \StringTok{"total revenue"}\NormalTok{, }\AttributeTok{names.arg =}
+\NormalTok{months, }\AttributeTok{xlab =} \StringTok{"month"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"revenue"}\NormalTok{, }\AttributeTok{col =}\NormalTok{ colors)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, regions, }\AttributeTok{cex =}\NormalTok{ .}\DecValTok{7}\NormalTok{, }\AttributeTok{fill =}\NormalTok{ colors)}
+\NormalTok{midpoints }\OtherTok{\textless{}{-}} \FunctionTok{apply}\NormalTok{(Values, }\DecValTok{2}\NormalTok{, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{cumsum}\NormalTok{(x) }\SpecialCharTok{{-}}\NormalTok{ x}\SpecialCharTok{/}\DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\AttributeTok{x =} \FunctionTok{rep}\NormalTok{(bp, }\AttributeTok{each =} \FunctionTok{nrow}\NormalTok{(Values)),}
+     \AttributeTok{y =}\NormalTok{ midpoints,}
+     \AttributeTok{labels =}\NormalTok{ Values,}
+     \AttributeTok{cex =} \FloatTok{0.7}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-15-1.pdf}}
+\#Pie Chart
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{labels }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"American Indian"}\NormalTok{,}\StringTok{"Black"}\NormalTok{,}\StringTok{"Hispanic"}\NormalTok{,}\StringTok{"White"}\NormalTok{)}
+\NormalTok{count\_race }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{race)}
+\NormalTok{percentages }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(count\_race }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(count\_race) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{) }\CommentTok{\# Hitung persentase}
+\NormalTok{labwithpercent }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(percentages, }\StringTok{"\%"}\NormalTok{, }\AttributeTok{sep=}\StringTok{" "}\NormalTok{) }\CommentTok{\# Gabungkan label dengan persentase}
+\FunctionTok{pie}\NormalTok{(count\_race,}\AttributeTok{labels =}\NormalTok{ labwithpercent, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"darkgrey"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"lightblue"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{,}\FunctionTok{c}\NormalTok{(}\StringTok{"American Indian"}\NormalTok{,}\StringTok{"Black"}\NormalTok{,}\StringTok{"Hispanic"}\NormalTok{,}\StringTok{"White"}\NormalTok{), }\AttributeTok{fill =}
+\FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"darkgrey"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"lightblue"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-16-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{labels }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"American Indian"}\NormalTok{,}\StringTok{"Black"}\NormalTok{,}\StringTok{"Hispanic"}\NormalTok{,}\StringTok{"White"}\NormalTok{)}
+\NormalTok{count\_race }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{race)}
+\NormalTok{percentages }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(count\_race }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(count\_race) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{) }\CommentTok{\# Hitung persentase}
+\NormalTok{labwithpercent }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(labels, percentages, }\StringTok{"\%"}\NormalTok{, }\AttributeTok{sep=}\StringTok{" "}\NormalTok{) }\CommentTok{\# Gabungkan label dengan persentase}
+\FunctionTok{pie}\NormalTok{(count\_race,}\AttributeTok{labels =}\NormalTok{ labwithpercent, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{"green"}\NormalTok{,}\StringTok{"darkgrey"}\NormalTok{,}\StringTok{"orange"}\NormalTok{,}\StringTok{"lightblue"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-17-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{h }\OtherTok{\textless{}{-}} \FunctionTok{hist}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{age, }\AttributeTok{ylab =} \StringTok{"Frequency"}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{"Age"}\NormalTok{, }\AttributeTok{col =} \StringTok{"navy"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{35}\NormalTok{))}
+\FunctionTok{text}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{mids,h}\SpecialCharTok{$}\NormalTok{counts,}\AttributeTok{labels=}\NormalTok{h}\SpecialCharTok{$}\NormalTok{counts,}
+\AttributeTok{adj=}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-18-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{h }\OtherTok{\textless{}{-}} \FunctionTok{hist}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{age, }\AttributeTok{ylab =} \StringTok{"Frequency"}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{"Age"}\NormalTok{, }\AttributeTok{col =} \StringTok{"navy"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{35}\NormalTok{))}
+\FunctionTok{text}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{mids,h}\SpecialCharTok{$}\NormalTok{counts,}\AttributeTok{labels=}\NormalTok{h}\SpecialCharTok{$}\NormalTok{counts,}
+\AttributeTok{adj=}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{))}
+
+\NormalTok{d }\OtherTok{\textless{}{-}} \FunctionTok{density}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{age)}
+\NormalTok{d}\SpecialCharTok{$}\NormalTok{y }\OtherTok{\textless{}{-}}\NormalTok{ d}\SpecialCharTok{$}\NormalTok{y }\SpecialCharTok{*} \FunctionTok{diff}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{breaks[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{]) }\SpecialCharTok{*} \FunctionTok{length}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{age)}
+
+\FunctionTok{lines}\NormalTok{(d, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-19-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{h }\OtherTok{\textless{}{-}} \FunctionTok{hist}\NormalTok{(Marriage}\SpecialCharTok{$}\NormalTok{age, }\AttributeTok{ylab =} \StringTok{"Frequency"}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{"Age"}\NormalTok{, }\AttributeTok{col =} \StringTok{"navy"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{60}\NormalTok{),}
+\AttributeTok{breaks =} \DecValTok{4}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{mids,h}\SpecialCharTok{$}\NormalTok{counts,}\AttributeTok{labels=}\NormalTok{h}\SpecialCharTok{$}\NormalTok{counts,}
+\AttributeTok{adj=}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-20-1.pdf}}
+\#Boxplot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Salaries, }\AttributeTok{package=}\StringTok{"carData"}\NormalTok{)}
+\FunctionTok{boxplot}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{salary}\SpecialCharTok{\textasciitilde{}}\NormalTok{Salaries}\SpecialCharTok{$}\NormalTok{rank,}
+\AttributeTok{xlab=}\StringTok{"Rank"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Salary"}\NormalTok{, }\AttributeTok{main=}\StringTok{"Salary}
+\StringTok{distribution by rank"}\NormalTok{, }\AttributeTok{col =}
+\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{ncol}\NormalTok{(Salaries)))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-21-1.pdf}}
+\#Denstiy Plot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(}\StringTok{"sm"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'sm' was built under R version 4.5.1
+\end{verbatim}
+
+\begin{verbatim}
+## Package 'sm', version 2.2-6.0: type help(sm) for summary information
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Salaries, }\AttributeTok{package=}\StringTok{"carData"}\NormalTok{)}
+\NormalTok{group}\OtherTok{\textless{}{-}}\FunctionTok{factor}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{rank)}
+\FunctionTok{sm.density.compare}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{salary, group, xlab}
+\OtherTok{=} \StringTok{"Salary"}\NormalTok{, }\AttributeTok{col=}\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{length}\NormalTok{(}\FunctionTok{levels}\NormalTok{(group))))}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\FunctionTok{levels}\NormalTok{(group), }\AttributeTok{col =}
+\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{length}\NormalTok{(}\FunctionTok{levels}\NormalTok{(group))), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-22-1.pdf}}
+\#Multiple Plot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(CPS85, }\AttributeTok{package =} \StringTok{\textquotesingle{}mosaicData\textquotesingle{}}\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{)) }\CommentTok{\#set 1 baris dan 1 kolom}
+\NormalTok{s1 }\OtherTok{=} \FunctionTok{which}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{sex }\SpecialCharTok{==} \StringTok{\textquotesingle{}M\textquotesingle{}}\NormalTok{)}
+\NormalTok{s2 }\OtherTok{=} \FunctionTok{which}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{sex }\SpecialCharTok{==} \StringTok{\textquotesingle{}F\textquotesingle{}}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper[s1],CPS85}\SpecialCharTok{$}\NormalTok{wage[s1],}\AttributeTok{main=}\StringTok{\textquotesingle{}Male\textquotesingle{}}\NormalTok{,}\AttributeTok{xlab=}\StringTok{\textquotesingle{}Experience\textquotesingle{}}\NormalTok{,}\AttributeTok{ylab=}\StringTok{\textquotesingle{}Wage\textquotesingle{}}\NormalTok{, }\AttributeTok{col=}\StringTok{"blue"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(CPS85}\SpecialCharTok{$}\NormalTok{exper[s2],CPS85}\SpecialCharTok{$}\NormalTok{wage[s2],}\AttributeTok{main=}\StringTok{\textquotesingle{}Female\textquotesingle{}}\NormalTok{,}\AttributeTok{xlab=}\StringTok{\textquotesingle{}Experience\textquotesingle{}}\NormalTok{,}\AttributeTok{ylab=}\StringTok{\textquotesingle{}Wage\textquotesingle{}}\NormalTok{, }\AttributeTok{col=}\StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-23-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(Salaries, }\AttributeTok{package =} \StringTok{\textquotesingle{}carData\textquotesingle{}}\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+
+\NormalTok{h }\OtherTok{\textless{}{-}} \FunctionTok{hist}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{salary, }\AttributeTok{ylab =} \StringTok{"Frequency"}\NormalTok{, }\AttributeTok{main =} \StringTok{"distribution of salary"}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{"salary"}\NormalTok{, }\AttributeTok{col =} \StringTok{"navy"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{35}\NormalTok{))}
+\FunctionTok{text}\NormalTok{(h}\SpecialCharTok{$}\NormalTok{mids,h}\SpecialCharTok{$}\NormalTok{counts,}\AttributeTok{labels=}\NormalTok{h}\SpecialCharTok{$}\NormalTok{counts,}
+\AttributeTok{adj=}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{))}
+
+\FunctionTok{data}\NormalTok{(Salaries, }\AttributeTok{package=}\StringTok{"carData"}\NormalTok{)}
+\FunctionTok{boxplot}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{yrs.service}
+\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Years of service"}\NormalTok{, }\AttributeTok{main=}\StringTok{"distribution of years in service"}\NormalTok{, }\AttributeTok{col =}
+\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{ncol}\NormalTok{(Salaries)))}
+
+\FunctionTok{plot}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Salaries}\SpecialCharTok{$}\NormalTok{yrs.service, }\AttributeTok{y =}\NormalTok{ Salaries}\SpecialCharTok{$}\NormalTok{salary, }\AttributeTok{xlab=}\StringTok{"years in service"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"salary"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Scatterplot of years in service and salary"}\NormalTok{, }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{)}
+
+\FunctionTok{library}\NormalTok{(}\StringTok{"sm"}\NormalTok{)}
+\NormalTok{group}\OtherTok{\textless{}{-}}\FunctionTok{factor}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{rank)}
+\FunctionTok{sm.density.compare}\NormalTok{(Salaries}\SpecialCharTok{$}\NormalTok{salary, group, xlab}
+\OtherTok{=} \StringTok{"Salary"}\NormalTok{, }\AttributeTok{col=}\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{length}\NormalTok{(}\FunctionTok{levels}\NormalTok{(group))))}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\FunctionTok{levels}\NormalTok{(group), }\AttributeTok{col =}
+\FunctionTok{rainbow}\NormalTok{(}\FunctionTok{length}\NormalTok{(}\FunctionTok{levels}\NormalTok{(group))), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Tugas-EVD-TM-5_files/figure-latex/unnamed-chunk-24-1.pdf}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Histogram ini menunjukkan Distribusi cenderung kanan (right-skewed),
+  menunjukkan bahwa ada sejumlah kecil orang dengan gaji sangat tinggi
+  (outlier). ini berarti rata-rata gaji bisa lebih tinggi dari median
+  karena efek outlie
+\item
+  Boxplot memperlihatkan Kotak (interquartile range) menunjukkan sebaran
+  mayoritas data berada antara sekitar 5 hingga 25 tahun.
+\item
+  Plot ini menunjukkan Ada tren naik secara umum: semakin lama seseorang
+  bekerja, cenderung gajinya lebih tinggi. Namun, hubungannya tidak
+  linear sempurna --- terlihat banyak variasi, terutama untuk yang
+  memiliki masa kerja lebih dari 20 tahun.
+\item
+  Grafik ini menunjukkan Kurva untuk Professor berada lebih ke kanan.
+  artinya profesor cenderung memiliki gaji lebih tinggi dibanding
+  jabatan lainnya.
+\end{enumerate}
+
+\end{document}

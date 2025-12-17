@@ -1,0 +1,178 @@
+---
+title: "EVD TM 11"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+date: "2025-10-30"
+---
+
+```{r}
+library(dplyr)
+library(car)
+```
+
+```{r}
+setwd("D:/SEM 3/EVD")
+data1 <- read.csv("student_admission_record_dirty.csv", na.strings = c("", " ", "NA"))
+str(data1)
+```
+
+```{r}
+summary(data1)
+```
+
+karena variabel name memiliki banyak nilai yang unik yang tidak cocok dengan model train compare, hapus variabel tersebut
+```{r}
+data1 <- select(data1, -Name)
+str(data1)
+```
+
+## cek missing value dalam dataset
+```{r}
+colSums(is.na(data1))
+```
+
+sebelum melakukan impputasi, periksa distribusi data dari setiap  variabel
+
+## mememriksa distribusi dari variabel numerik
+```{r}
+par(mfrow=c(2,2))
+hist(data1$Age)
+hist(data1$Admission.Test.Score)
+hist(data1$High.School.Percentage)
+```
+
+karena distribusi data dari variabel numerik tidak mengikuti distribusi apapun maka sebaiknya nilai missing value digantikan dengan median karena nilai median tidak mudah terpengaruh oleh outlier 
+
+
+## mengganti nilai missing value dengan nilai median karena lebih representatif dari yang lain
+```{r}
+data1$Age[is.na(data1$Age)] <- median(data1$Age, na.rm = TRUE)
+data1$Admission.Test.Score[is.na(data1$Admission.Test.Score)] <- median(data1$Admission.Test.Score, na.rm = TRUE)
+data1$High.School.Percentage[is.na(data1$High.School.Percentage)] <- median(data1$High.School.Percentage, na.rm = TRUE)
+```
+
+## mememriksa distribusi dari variabel numerik setelah imputasi
+```{r}
+par(mfrow=c(2,2))
+hist(data1$Age)
+hist(data1$Admission.Test.Score)
+hist(data1$High.School.Percentage)
+```
+
+Berdasarkan grafik di atas, imputasi  missing value dengan median tidak mengubah distribusi data secara signifikan, sehingga data tetap merepresentasikan populasi secara valid.
+
+## memeriksa distribusi variabel Kategorik
+```{r}
+par(mfrow=c(2,2))
+barplot(table(data1$Gender), main = "Bar Chart dari Gender")
+barplot(table(data1$City), main = "Bar Chart dari City")
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+
+variabel-variabel tersebut tidak memiliki mean dan median karena varibel-variabel tersebut bertipe kategorial, sehingga untuk mengimputasi variabel tersebut kita menggunakan modus
+
+## mengimputasi dengan nilai modus karena bertipe kategorial
+```{r}
+data1$Gender[is.na(data1$Gender)] <- names(sort(table(data1$Gender), decreasing = TRUE)[1])
+data1$City[is.na(data1$City)] <- names(sort(table(data1$City), decreasing = TRUE)[1])
+data1$Admission.Status[is.na(data1$Admission.Status)] <- names(sort(table(data1$Admission.Status), decreasing = TRUE)[1])
+```
+
+## memeriksa distribusi variabel Kategorik
+```{r}
+par(mfrow=c(2,2))
+barplot(table(data1$Gender), main = "Bar Chart dari Gender")
+barplot(table(data1$City), main = "Bar Chart dari City")
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+
+```{r}
+model <- lm(data1$High.School.Percentage~data1$Admission.Test.Score + data1$Age)
+```
+
+```{r}
+summary(model)
+```
+## Leverage
+```{r}
+hat <- hatvalues(model)
+```
+
+## Studentized residuals
+```{r}
+student_resid <- rstudent(model)
+```
+
+## Cook's distance
+```{r}
+cooks <- cooks.distance(model)
+```
+
+## Gabungkan dalam satu data frame
+```{r}
+
+influence_data <- data.frame(
+  car = rownames(data1),
+  leverage = hat,
+  student_resid = student_resid,
+  cooks_distance = cooks
+)
+```
+
+## Lihat beberapa observasi teratas berdasarkan Cook’s distance
+```{r}
+influence_data[order(-
+influence_data$cooks_distance),
+][1:5, ]
+```
+
+## Plot standar diagnostik R
+```{r}
+par(mfrow=c(2,2))
+plot(model)
+```
+
+## Plot pengaruh kombinasi
+```{r}
+influencePlot(model, id.method="identify", main="Influence Plot",
+sub="Circle size = Cook's distance")
+```
+
+## Plot indeks pengaruh
+```{r}
+influenceIndexPlot(model, vars=c("Cook", "Studentized", "Hat"),
+main="Influence Index Plot")
+```
+
+```{r}
+dfbetas_values <- dfbetas(model)
+```
+
+## Tampilkan 5 observasi paling ekstrem
+```{r}
+apply(dfbetas_values, 2, function(x) sort(x, decreasing = TRUE)[1:5])
+```
+
+## Observasi dengan Cook's D tertinggi
+```{r}
+which.max(cooks)
+```
+
+## Misal: hapus baris tersebut
+```{r}
+data2 <- data1[-which.max(cooks), ]
+```
+
+## Model baru tanpa observasi berpengaruh
+```{r}
+model2 <- lm(data2$High.School.Percentage~data2$Admission.Test.Score + data2$Age)
+```
+
+# Bandingkan hasil
+```{r}
+summary(model)
+summary(model2)
+```
+

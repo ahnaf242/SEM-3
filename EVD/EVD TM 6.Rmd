@@ -1,0 +1,140 @@
+---
+title: "EVD TM 6"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+date: "2025-09-19"
+---
+
+```{r}
+library(ggplot2)
+```
+```{r}
+library(scatterplot3d)
+library(MASS)
+```
+```{r}
+library(aplpack)
+
+```
+
+```{r}
+library(RColorBrewer)
+library(wordcloud)
+```
+
+```{r}
+set.seed(42)
+n <- 100
+x <- rnorm(n)
+y <- rnorm(n)
+z <- rnorm(n)
+category <- as.factor(sample(letters[1:4], n, replace = TRUE)) #as.factor, membuat kategori, melakukan category
+```
+
+```{r}
+library(ggplot2)
+ggplot(data.frame(x, y), aes(x, y)) +
+geom_tile(aes(fill = ..density..), stat = 'density2d') +
+labs(title = 'Pixel-Oriented Visualization')
+```
+
+```{r}
+library(scatterplot3d)
+scatterplot3d(x, y, z, color = as.numeric(category), pch = 17, main="3D Scatterplot")
+
+```
+
+```{r}
+plot(x,y)
+
+```
+
+```{r}
+library(ggplot2)
+library(scatterplot3d)
+library(MASS)
+library(aplpack)
+library(RColorBrewer)
+library(wordcloud)
+faces(data.frame(x = x, y = y, z = z), face.type=1, main="Chernoff Faces", cex = 2)
+```
+
+```{r}
+library(ggplot2)
+library(scatterplot3d)
+library(MASS)
+library(aplpack)
+library(RColorBrewer)
+library(wordcloud)
+x1 = x[1:10]
+y1 = y[1:10]
+z1 = z[1:10]
+faces(data.frame(x = x1, y = y1, z = z1), face.type=1,
+main="Chernoff Faces", cex = 0.8)
+```
+
+```{r}
+library(ggplot2)
+library(scatterplot3d)
+library(MASS)
+library(aplpack)
+library(RColorBrewer)
+library(wordcloud)
+#HierarchicalVisualization-Dendrogram
+hc<-hclust(dist(data.frame(x,y,z)),method="complete")
+plot(hc,main="HierarchicalDendrogram",xlab="Samples",ylab="Height", cex = 0.42)
+```
+
+```{r}
+library(ggplot2)
+library(scatterplot3d)
+library(MASS)
+library(aplpack)
+library(RColorBrewer)
+library(wordcloud)
+#VisualizingComplexDataandRelations-UsingTagCloud
+words <- c("data","visualization","techniques","complex","relations","geometric","icon","hierarchical","python","annaconda")
+freqs<-sample(1:100,length(words),replace=TRUE)
+wordcloud(words,freqs,scale=c(4, 0.5),main="TagCloudofComplexData")
+```
+
+```{r}
+library(ggplot2)
+library(sf)
+```
+
+```{r}
+library(maps)
+```
+
+```{r}
+world_map <- map_data("world") # Basic World Map
+ggplot(data = world_map) + geom_polygon(aes(x = long, y = lat, group = group), fill = "pink", color = "purple") + labs(title = "World Map") + theme_minimal()
+```
+
+```{r}
+library(ggplot2)
+library(sf)
+library(maps)
+usa_map<-map_data("usa")
+ggplot(data=usa_map)+ geom_polygon(aes(x=long,y=lat,group=group),fill="orange",color="blue")+ labs(title="USAMap") + theme_minimal()
+```
+
+```{r}
+library(ggplot2)
+library(sf)
+library(maps)
+europe_map <- subset(world_map, region %in% c("France", "Germany", "Italy", "Spain", "United Kingdom"))
+ggplot(data = europe_map) + geom_polygon(aes(x = long, y = lat, group = group, fill = region), color = "black") + labs(title = "Europe Map") + theme_minimal()
+```
+
+```{r}
+library(ggplot2)
+library(sf)
+library(maps)
+ggplot(data = world_map) + geom_polygon(aes(x = long, y = lat, group = group), fill = "lightblue", color = "black") + coord_quickmap() + # Ensures correct aspect ratio
+  labs(title = "World Map with Correct Proportions") + theme_minimal()
+```
+

@@ -1,0 +1,152 @@
+---
+title: "class activity TM 11"
+output: html_document
+date: "2025-11-07"
+---
+
+## Kesalahan Entri Data
+```{r}
+jk <- c("L", "P", "L", "L", "l", "p", "W")
+unique(jk)
+which(jk == 'P')
+jk[which(jk == c('W', 'p'))] = 'P'
+jk[jk=='l'] = 'L'
+jk
+```
+
+##  Nilai yang Hilang (Missing Value)
+```{r}
+z <- c(1, NA, 3, 4, 5, 3)
+is.na(z)
+which(is.na(z)) # untuk memeriksa indeks yang memuat NA
+
+mean(z)
+mean(z, na.rm=TRUE)
+
+```
+
+```{r}
+df <- data.frame(x = c(1, 2, 3, 2, 4), y = c(10, 20, 30, NA, 40))
+df
+df1 <- na.exclude(df)
+df1
+df2 <- na.omit(df)
+df2
+```
+
+
+```{r}
+na.fail(df$x) # tidak memuat NA
+na.fail(df$y) # memuat NA
+df$y == NA # Return ke NA sehingga output: NA NA NA NA NA
+```
+
+## mengganti dengan konstanta
+```{r}
+df <- data.frame(x = c(1, 2, 3, 2, 4), y = c(10, 20, 30, NA, 40))
+df$y[is.na(df$y)] = 20 # mengganti NA dengan nilai 20
+df <- df[-2,]
+df
+```
+
+# mengganti dengan mean tinggi keseluruhan observasi
+```{r}
+data <- data.frame(jk = c('L', 'L', 'L', 'L', 'P', 'P', 'P', 'P'),
+tinggi = c(175, 165, 155, NA, 148, 155, 167, NA))
+
+Rata_tinggi <- mean(data$tinggi, na.rm=T)
+data$tinggi[which(is.na(data$tinggi))] = Rata_tinggi
+data
+
+data <- data.frame(jk = c('L', 'L', 'L', 'L', 'P', 'P', 'P', 'P'),
+tinggi = c(175, 165, 155, NA, 148, 155, 167, NA))
+
+
+median_tinggi <- median(data$tinggi, na.rm=T)
+data$tinggi[which(is.na(data$tinggi))] = median_tinggi
+data
+```
+
+## mengganti dengan mean tiap kelas / kelompok
+```{r}
+data <- data.frame(jk = c('L', 'L', 'L', 'L', 'P', 'P', 'P', 'P'),
+tinggi = c(175, 165, 155, NA, 148, 155, 167, NA))
+
+Laki <- mean(data$tinggi[which(data$jk == 'L')], na.rm=T)
+Perempuan <- mean(data$tinggi[which(data$jk == 'P')], na.rm=T)
+
+data$tinggi[which(data$jk == 'L' & is.na(data$tinggi))] = Laki
+data$tinggi[which(data$jk == 'P' & is.na(data$tinggi))] = Perempuan
+data
+```
+
+
+```{r}
+data <- airquality
+data
+data <- data[-c(5,6)] #variabel Month dan Day dihapus dari data
+summary(data)
+```
+
+```{r}
+library(mice)
+md.pattern(data)
+```
+
+
+```{r}
+library(VIM)
+aggr_plot <- aggr(data, col=c('navyblue','red'), numbers=TRUE,
+ sortVars=TRUE, labels=names(data), cex.axis=.7,
+ gap=3, ylab=c("Histogram of missing data","Pattern"))
+```
+
+
+```{r}
+data
+cekData <- mice(data,m=5,maxit=50,meth='pmm',seed=500)
+summary(cekData)
+```
+
+```{r}
+Datakomplit <- complete(cekData,1)
+Datakomplit
+
+```
+
+
+```{r}
+xyplot(cekData,Ozone ~ Wind+Temp+Solar.R,pch=18,cex=1)
+densityplot(cekData)
+stripplot(cekData, pch = 20, cex = 1.2)
+
+```
+
+
+```{r}
+# melihat data iris
+head(iris)
+
+#membuat fungsi Normalisasi Min-Max
+minmax_norm <- function(x) {
+ (x - min(x)) / (max(x) - min(x))
+}
+
+#menggunakan data kolom 1-4
+iris_norm <- as.data.frame(lapply(iris[1:4], minmax_norm))
+
+#melihat 6 baris pertama hasil normalisasi min-max
+head(iris_norm)
+
+#Normalisasi z-score
+
+#variabel Sepal.Length
+iris$Sepal.Length <- (iris$Sepal.Length - mean(iris$Sepal.Length)) /
+sd(iris$Sepal.Length)
+head(iris)
+
+#semua variabel yang kontinu
+iris_stdz <- as.data.frame(scale(iris[1:4]))
+head(iris_stdz)
+```
+

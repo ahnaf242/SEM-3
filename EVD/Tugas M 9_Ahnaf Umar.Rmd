@@ -1,0 +1,165 @@
+---
+title: "tugas EVD TM 8"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+date: "2025-10-17"
+---
+
+```{r}
+library(dplyr)
+```
+
+```{r}
+setwd("D:/SEM 3/EVD")
+data1 <- read.csv("student_admission_record_dirty.csv", na.strings = c("", " ", "NA"))
+str(data1)
+```
+
+```{r}
+
+summary(data1)
+```
+
+karena variabel name memiliki banyak nilai yang unik yang tidak cocok dengan model train comapare, hapus variabel tersebut
+```{r}
+data1 <- select(data1, -Name)
+str(data1)
+
+```
+ubah variabel City, Gender, dan Admission.Status karena variabel tersebut bersifat kategorial
+```{r}
+data1$City <- factor(data1$City)
+data1$Gender <- factor(data1$Gender)
+data1$Admission.Status <- factor(data1$Admission.Status)
+```
+
+
+## cek inkonsistensi variabel City
+```{r}
+levels(as.factor(data1$City))
+```
+## cek inkonsistensi variabel Gender
+```{r}
+levels(data1$Gender)
+```
+
+## cek inkonsistensi variabel Admission.Status
+```{r}
+levels(as.factor(data1$Admission.Status))
+```
+## cek outlier dari variabel Age
+```{r}
+boxplot(data1$Age)
+```
+
+
+## menghapus outlier
+```{r}
+q1 <- quantile(data1$Age, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$Age, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(Age <= upper & Age >= lower)
+```
+
+## hasil boxplot setelah outlier dihapus
+```{r}
+boxplot(data1$Age)
+```
+## cek outlier dari variabel Admission.Test.Score
+```{r}
+boxplot(data1$Admission.Test.Score)
+```
+
+
+## menghapus outlier
+```{r}
+q1 <- quantile(data1$Admission.Test.Score, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$Admission.Test.Score, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(Admission.Test.Score <= upper & Admission.Test.Score >= lower & Admission.Test.Score <= 100 & Admission.Test.Score >= 0)
+```
+
+## hasil boxplot setelah outlier dihapus
+```{r}
+boxplot(data1$Admission.Test.Score)
+```
+## cek outlier dari variabel High.School.Percentage
+```{r}
+boxplot(data1$High.School.Percentage)
+```
+
+
+## menghapus outlier
+```{r}
+q1 <- quantile(data1$High.School.Percentage, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$High.School.Percentage, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(High.School.Percentage <= upper & High.School.Percentage >= lower & High.School.Percentage <= 100 & High.School.Percentage >= 0)
+```
+
+
+## hasil boxplot setelah outlier dihapus
+```{r}
+boxplot(data1$High.School.Percentage)
+```
+## memeriksa missing value dari dataset
+```{r}
+colSums(is.na(data1))
+```
+
+## memeriksa distribusi variabel Gender
+```{r}
+barplot(table(data1$Gender))
+```
+## mengimputasi dengan nilai modus karena bertipe kategorial
+```{r}
+data1$Gender[is.na(data1$Gender)] <- names(sort(table(data1$Gender)))
+```
+
+## distribusi variabel Gender setelah imputasi
+```{r}
+barplot(table(data1$Gender))
+```
+interpretasi : Setelah imputasi, distribusi data menunjukkan keseimbangan proporsi antara kategori Female dan Male .Artinya, imputasi tidak menimbulkan bias ke salah satu kategori dan jumlah data tidak condong ke satu sisi, melainkan tetap proporsional.
+
+## memeriksa distribusi variabel City
+```{r}
+barplot(table(data1$City))
+```
+## mengimputasi dengan nilai modus karena bertipe kategorial
+```{r}
+data1$City[is.na(data1$City)] <- names(sort(table(data1$City)))
+```
+
+## distribusi variabel City setelah imputasi
+```{r}
+barplot(table(data1$City))
+```
+Interpretasi : Setelah imputasi, distribusi antar kota tetap terlihat masuk akal dan proporsional, tanpa ada nilai ekstrem yang tidak wajar. Hal ini menunjukkan bahwa proses imputasi tidak mengubah pola distribusi asli secara signifikan dan Data hasil imputasi dapat dianggap representatif, karena masih mencerminkan variasi alami antar kota.
+
+
+## memeriksa distribusi variabel Admission.Status
+```{r}
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+## mengimputasi dengan nilai modus karena bertipe kategorial
+```{r}
+data1$Admission.Status[is.na(data1$Admission.Status)] <- names(sort(table(data1$Admission.Status)))
+```
+
+## distribusi variabel Admission.Status setelah imputasi
+```{r}
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+interpretasi : Setelah imputasi, distribusi data menunjukkan keseimbangan proporsi antara kategori Accepted dan Rejected .Artinya, imputasi tidak menimbulkan bias ke salah satu kategori dan jumlah data tidak condong ke satu sisi, melainkan tetap proporsional.

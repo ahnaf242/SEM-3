@@ -1,0 +1,1422 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Handling Missing Values},
+  pdfauthor={Christoper Hendri Wijaya (164241057) \& Ahnaf Umar (164241025)},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Handling Missing Values}
+\author{Christoper Hendri Wijaya (164241057) \& Ahnaf Umar (164241025)}
+\date{2025-11-10}
+
+\begin{document}
+\maketitle
+
+\section{Load Dataset}\label{load-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(mice)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'mice' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'mice'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:stats':
+## 
+##     filter
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     cbind, rbind
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{setwd}\NormalTok{(}\StringTok{"D:/SEM 3/EVD"}\NormalTok{)}
+\NormalTok{data1 }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"student\_admission\_record\_dirty.csv"}\NormalTok{)}
+\NormalTok{data1 }\OtherTok{\textless{}{-}}\NormalTok{ data1[}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{6}\NormalTok{,}\DecValTok{7}\NormalTok{)]}
+\NormalTok{data1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage
+## 1    24                   50                  68.90
+## 2    21                   99                  60.73
+## 3    17                   89                     NA
+## 4    17                   55                  85.29
+## 5    20                   65                  61.13
+## 6    23                   NA                     NA
+## 7    18                   NA                  97.31
+## 8    20                   82                  55.67
+## 9    17                   64                     NA
+## 10   18                   53                  98.98
+## 11   17                   78                 -10.00
+## 12   18                   89                     NA
+## 13   19                   66                  88.17
+## 14   21                   62                  79.03
+## 15   22                   86                  50.77
+## 16   19                   84                  97.19
+## 17   NA                   61                  74.08
+## 18   17                   96                  93.34
+## 19   19                   74                  70.26
+## 20   19                   84                     NA
+## 21   22                   77                  94.02
+## 22   NA                   79                  73.23
+## 23   18                   53                  98.98
+## 24   -1                  101                  54.59
+## 25   21                   82                  97.21
+## 26   18                   NA                     NA
+## 27   20                   76                  69.27
+## 28   20                   96                  62.44
+## 29   17                   89                  78.57
+## 30   22                   57                     NA
+## 31   17                   74                  56.38
+## 32   19                   -5                  61.91
+## 33   24                   65                  91.14
+## 34   24                   66                  74.80
+## 35   24                   58                  85.41
+## 36   23                   51                  92.36
+## 37   24                   94                  98.43
+## 38   21                   89                  82.57
+## 39   17                   74                  56.38
+## 40   23                   50                  85.25
+## 41   23                   78                  75.05
+## 42   22                   50                  88.36
+## 43   21                   63                  74.83
+## 44   21                   99                  60.73
+## 45   19                   52                  78.67
+## 46   17                   95                  68.89
+## 47   24                   84                  94.33
+## 48   19                   74                 110.50
+## 49   23                   NA                  75.05
+## 50   18                   68                  65.57
+## 51   -1                   61                  69.48
+## 52   20                   73                  62.50
+## 53   21                   62                  79.03
+## 54   23                   98                  76.97
+## 55   22                   72                  97.84
+## 56   19                   68                  93.16
+## 57   18                   52                  91.02
+## 58   23                   79                  52.39
+## 59   20                   70                  93.36
+## 60   23                   97                  70.90
+## 61   19                   54                  52.79
+## 62   22                   99                  86.58
+## 63   23                   93                  90.35
+## 64   20                   75                  79.59
+## 65   23                   97                  54.71
+## 66   17                   71                  54.16
+## 67   24                   79                  75.67
+## 68   17                   NA                   0.00
+## 69   22                   NA                  69.83
+## 70   17                   75                  78.43
+## 71   17                   73                  63.70
+## 72   20                   77                  52.67
+## 73   21                   95                  84.20
+## 74   18                   80                  81.30
+## 75   23                   98                     NA
+## 76   21                   73                  96.67
+## 77   NA                   90                  63.04
+## 78   18                   89                  71.30
+## 79   20                   91                  91.03
+## 80   19                   81                  67.75
+## 81   18                   72                  67.51
+## 82   NA                   89                  82.57
+## 83   24                   97                  62.68
+## 84   20                   96                  51.95
+## 85   NA                   99                  94.59
+## 86   22                   88                  98.38
+## 87   22                   69                  83.99
+## 88   NA                   81                  81.82
+## 89   17                   55                  85.29
+## 90   -1                   66                  79.07
+## 91   17                   78                  77.40
+## 92   22                  150                  77.69
+## 93   20                   86                  89.06
+## 94   22                   51                  67.03
+## 95   22                   82                  78.30
+## 96   18                   84                  91.92
+## 97   19                   NA                  67.75
+## 98   20                   72                  66.83
+## 99   23                   82                  83.86
+## 100  19                   72                  64.88
+## 101  22                   65                  76.72
+## 102  24                   72                  90.05
+## 103  22                   81                  68.86
+## 104  19                   96                  40.70
+## 105  22                   95                  60.33
+## 106  17                   56                  93.36
+## 107  21                   91                  57.33
+## 108  20                   98                  54.59
+## 109  24                   83                  97.93
+## 110  18                   72                  67.51
+## 111  22                   99                  86.58
+## 112  24                   71                  74.65
+## 113  17                   82                  67.09
+## 114  -1                   84                  58.77
+## 115  17                   92                  51.96
+## 116  23                   94                  87.05
+## 117  23                   NA                  86.50
+## 118  24                   77                  67.32
+## 119  22                   74                  90.56
+## 120  23                   94                  61.93
+## 121  24                   94                  98.43
+## 122  23                   77                  57.93
+## 123  17                   75                  78.43
+## 124  18                   93                  99.80
+## 125  NA                   83                  71.78
+## 126  18                   NA                  61.83
+## 127  17                   91                  71.17
+## 128  24                   79                  75.67
+## 129  19                   75                  63.03
+## 130  19                   79                  91.85
+## 131  20                   51                     NA
+## 132  17                   78                  82.49
+## 133  20                   58                  96.83
+## 134  20                   71                  80.91
+## 135  24                   74                  74.13
+## 136  NA                   55                  97.46
+## 137  NA                   82                  67.42
+## 138  21                   NA                  97.21
+## 139  23                   83                  66.51
+## 140  19                   NA                  56.43
+## 141  23                   51                  92.36
+## 142  21                   76                     NA
+## 143  22                   91                  84.08
+## 144  19                   81                  71.72
+## 145  21                   53                     NA
+## 146  23                   93                  98.71
+## 147  17                   68                  61.66
+## 148  24                   71                  83.84
+## 149  24                   50                  87.00
+## 150  21                   86                  95.38
+## 151  NA                   89                  84.64
+## 152  20                   95                  52.40
+## 153  19                   85                  78.09
+## 154  17                   81                  84.40
+## 155  21                   98                  50.86
+## 156  -1                   91                  80.12
+## 157  17                   88                  86.85
+\end{verbatim}
+
+Setelah data dimuat dan beberapa kolom yang tidak diperlukan dibuang,
+kami mendapatkan dataset data1 yang berisi tiga variabel: Age (Umur),
+Admission.Test.Score (Skor Tes Masuk), dan High.School.Percentage
+(Persentase Nilai SMA). Dari hasil yang ditampilkan, kami bisa langsung
+melihat masalah utama pada data ini: banyak sekali nilai NA (Not
+Available). Ini menandakan ada banyak data yang kosong atau hilang.
+Selain itu, ada juga beberapa data yang aneh (kemungkinan outlier atau
+salah input), seperti Age = -1, Admission.Test.Score = -5 atau 150, dan
+High.School.Percentage = -10.00. Data-data aneh ini juga perlu
+perhatian, tapi fokus utama kami sekarang adalah menangani nilai NA.
+
+\section{Data yang Hilang}\label{data-yang-hilang}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{md.pattern}\NormalTok{(data1)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-2-1.pdf}}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage   
+## 127   1                    1                      1  0
+## 9     1                    1                      0  1
+## 9     1                    0                      1  1
+## 2     1                    0                      0  2
+## 10    0                    1                      1  1
+##      10                   11                     11 32
+\end{verbatim}
+
+Sebelum kami bisa memperbaiki data yang hilang, kami harus tahu dulu
+seberapa parah masalahnya dan di mana saja data itu hilang. Untuk itu,
+kami menggunakan fungsi md.pattern(data1). Fungsi ini memberikan
+ringkasan pola kehilangan data dalam bentuk tabel dan plot sederhana.
+Dari outputnya, kami bisa membaca bahwa ada 127 baris data yang datanya
+lengkap di semua kolom. Namun, ada juga 9 baris yang hanya kehilangan
+data di kolom High.School.Percentage, 9 baris lain yang hanya kehilangan
+data di Admission.Test.Score, dan seterusnya. Ini membantu kami memahami
+kombinasi kolom mana yang seringkali hilang bersamaan.
+
+\section{VIM}\label{vim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(VIM)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'VIM' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Loading required package: colorspace
+\end{verbatim}
+
+\begin{verbatim}
+## Loading required package: grid
+\end{verbatim}
+
+\begin{verbatim}
+## VIM is ready to use.
+\end{verbatim}
+
+\begin{verbatim}
+## Suggestions and bug-reports can be submitted at: https://github.com/statistikat/VIM/issues
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'VIM'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:datasets':
+## 
+##     sleep
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{aggr\_plot }\OtherTok{\textless{}{-}} \FunctionTok{aggr}\NormalTok{(data1, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}navyblue\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{), }\AttributeTok{numbers=}\ConstantTok{TRUE}\NormalTok{,}
+ \AttributeTok{sortVars=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{labels=}\FunctionTok{names}\NormalTok{(data1), }\AttributeTok{cex.axis=}\NormalTok{.}\DecValTok{7}\NormalTok{,}
+ \AttributeTok{gap=}\DecValTok{3}\NormalTok{, }\AttributeTok{ylab=}\FunctionTok{c}\NormalTok{(}\StringTok{"Histogram of missing data"}\NormalTok{,}\StringTok{"Pattern"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\begin{verbatim}
+## 
+##  Variables sorted by number of missings: 
+##                Variable      Count
+##    Admission.Test.Score 0.07006369
+##  High.School.Percentage 0.07006369
+##                     Age 0.06369427
+\end{verbatim}
+
+Untuk mendapatkan visualisasi yang lebih baik, k memuat paket lain yaitu
+VIM dan menggunakan fungsi aggr(). Plot yang dihasilkan sangat
+informatif. Grafik batang di sebelah kiri menunjukkan persentase data
+yang hilang untuk setiap kolom. Terlihat bahwa kolom
+Admission.Test.Score dan High.School.Percentage memiliki data hilang
+paling banyak, diikuti oleh kolom Age. Sementara itu, plot di sebelah
+kanan menunjukkan pola kombinasi data yang hilang, mengonfirmasi apa
+yang kami lihat dari md.pattern(). Dengan ini, kami punya gambaran jelas
+tentang ``kesehatan'' data kami.
+
+\section{Imputasi Data yang Hilang}\label{imputasi-data-yang-hilang}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cekData1 }\OtherTok{\textless{}{-}} \FunctionTok{mice}\NormalTok{(data1,}\AttributeTok{m=}\DecValTok{5}\NormalTok{,}\AttributeTok{maxit=}\DecValTok{50}\NormalTok{,}\AttributeTok{meth=}\StringTok{\textquotesingle{}pmm\textquotesingle{}}\NormalTok{,}\AttributeTok{seed=}\DecValTok{500}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  iter imp variable
+##   1   1  Age  Admission.Test.Score  High.School.Percentage
+##   1   2  Age  Admission.Test.Score  High.School.Percentage
+##   1   3  Age  Admission.Test.Score  High.School.Percentage
+##   1   4  Age  Admission.Test.Score  High.School.Percentage
+##   1   5  Age  Admission.Test.Score  High.School.Percentage
+##   2   1  Age  Admission.Test.Score  High.School.Percentage
+##   2   2  Age  Admission.Test.Score  High.School.Percentage
+##   2   3  Age  Admission.Test.Score  High.School.Percentage
+##   2   4  Age  Admission.Test.Score  High.School.Percentage
+##   2   5  Age  Admission.Test.Score  High.School.Percentage
+##   3   1  Age  Admission.Test.Score  High.School.Percentage
+##   3   2  Age  Admission.Test.Score  High.School.Percentage
+##   3   3  Age  Admission.Test.Score  High.School.Percentage
+##   3   4  Age  Admission.Test.Score  High.School.Percentage
+##   3   5  Age  Admission.Test.Score  High.School.Percentage
+##   4   1  Age  Admission.Test.Score  High.School.Percentage
+##   4   2  Age  Admission.Test.Score  High.School.Percentage
+##   4   3  Age  Admission.Test.Score  High.School.Percentage
+##   4   4  Age  Admission.Test.Score  High.School.Percentage
+##   4   5  Age  Admission.Test.Score  High.School.Percentage
+##   5   1  Age  Admission.Test.Score  High.School.Percentage
+##   5   2  Age  Admission.Test.Score  High.School.Percentage
+##   5   3  Age  Admission.Test.Score  High.School.Percentage
+##   5   4  Age  Admission.Test.Score  High.School.Percentage
+##   5   5  Age  Admission.Test.Score  High.School.Percentage
+##   6   1  Age  Admission.Test.Score  High.School.Percentage
+##   6   2  Age  Admission.Test.Score  High.School.Percentage
+##   6   3  Age  Admission.Test.Score  High.School.Percentage
+##   6   4  Age  Admission.Test.Score  High.School.Percentage
+##   6   5  Age  Admission.Test.Score  High.School.Percentage
+##   7   1  Age  Admission.Test.Score  High.School.Percentage
+##   7   2  Age  Admission.Test.Score  High.School.Percentage
+##   7   3  Age  Admission.Test.Score  High.School.Percentage
+##   7   4  Age  Admission.Test.Score  High.School.Percentage
+##   7   5  Age  Admission.Test.Score  High.School.Percentage
+##   8   1  Age  Admission.Test.Score  High.School.Percentage
+##   8   2  Age  Admission.Test.Score  High.School.Percentage
+##   8   3  Age  Admission.Test.Score  High.School.Percentage
+##   8   4  Age  Admission.Test.Score  High.School.Percentage
+##   8   5  Age  Admission.Test.Score  High.School.Percentage
+##   9   1  Age  Admission.Test.Score  High.School.Percentage
+##   9   2  Age  Admission.Test.Score  High.School.Percentage
+##   9   3  Age  Admission.Test.Score  High.School.Percentage
+##   9   4  Age  Admission.Test.Score  High.School.Percentage
+##   9   5  Age  Admission.Test.Score  High.School.Percentage
+##   10   1  Age  Admission.Test.Score  High.School.Percentage
+##   10   2  Age  Admission.Test.Score  High.School.Percentage
+##   10   3  Age  Admission.Test.Score  High.School.Percentage
+##   10   4  Age  Admission.Test.Score  High.School.Percentage
+##   10   5  Age  Admission.Test.Score  High.School.Percentage
+##   11   1  Age  Admission.Test.Score  High.School.Percentage
+##   11   2  Age  Admission.Test.Score  High.School.Percentage
+##   11   3  Age  Admission.Test.Score  High.School.Percentage
+##   11   4  Age  Admission.Test.Score  High.School.Percentage
+##   11   5  Age  Admission.Test.Score  High.School.Percentage
+##   12   1  Age  Admission.Test.Score  High.School.Percentage
+##   12   2  Age  Admission.Test.Score  High.School.Percentage
+##   12   3  Age  Admission.Test.Score  High.School.Percentage
+##   12   4  Age  Admission.Test.Score  High.School.Percentage
+##   12   5  Age  Admission.Test.Score  High.School.Percentage
+##   13   1  Age  Admission.Test.Score  High.School.Percentage
+##   13   2  Age  Admission.Test.Score  High.School.Percentage
+##   13   3  Age  Admission.Test.Score  High.School.Percentage
+##   13   4  Age  Admission.Test.Score  High.School.Percentage
+##   13   5  Age  Admission.Test.Score  High.School.Percentage
+##   14   1  Age  Admission.Test.Score  High.School.Percentage
+##   14   2  Age  Admission.Test.Score  High.School.Percentage
+##   14   3  Age  Admission.Test.Score  High.School.Percentage
+##   14   4  Age  Admission.Test.Score  High.School.Percentage
+##   14   5  Age  Admission.Test.Score  High.School.Percentage
+##   15   1  Age  Admission.Test.Score  High.School.Percentage
+##   15   2  Age  Admission.Test.Score  High.School.Percentage
+##   15   3  Age  Admission.Test.Score  High.School.Percentage
+##   15   4  Age  Admission.Test.Score  High.School.Percentage
+##   15   5  Age  Admission.Test.Score  High.School.Percentage
+##   16   1  Age  Admission.Test.Score  High.School.Percentage
+##   16   2  Age  Admission.Test.Score  High.School.Percentage
+##   16   3  Age  Admission.Test.Score  High.School.Percentage
+##   16   4  Age  Admission.Test.Score  High.School.Percentage
+##   16   5  Age  Admission.Test.Score  High.School.Percentage
+##   17   1  Age  Admission.Test.Score  High.School.Percentage
+##   17   2  Age  Admission.Test.Score  High.School.Percentage
+##   17   3  Age  Admission.Test.Score  High.School.Percentage
+##   17   4  Age  Admission.Test.Score  High.School.Percentage
+##   17   5  Age  Admission.Test.Score  High.School.Percentage
+##   18   1  Age  Admission.Test.Score  High.School.Percentage
+##   18   2  Age  Admission.Test.Score  High.School.Percentage
+##   18   3  Age  Admission.Test.Score  High.School.Percentage
+##   18   4  Age  Admission.Test.Score  High.School.Percentage
+##   18   5  Age  Admission.Test.Score  High.School.Percentage
+##   19   1  Age  Admission.Test.Score  High.School.Percentage
+##   19   2  Age  Admission.Test.Score  High.School.Percentage
+##   19   3  Age  Admission.Test.Score  High.School.Percentage
+##   19   4  Age  Admission.Test.Score  High.School.Percentage
+##   19   5  Age  Admission.Test.Score  High.School.Percentage
+##   20   1  Age  Admission.Test.Score  High.School.Percentage
+##   20   2  Age  Admission.Test.Score  High.School.Percentage
+##   20   3  Age  Admission.Test.Score  High.School.Percentage
+##   20   4  Age  Admission.Test.Score  High.School.Percentage
+##   20   5  Age  Admission.Test.Score  High.School.Percentage
+##   21   1  Age  Admission.Test.Score  High.School.Percentage
+##   21   2  Age  Admission.Test.Score  High.School.Percentage
+##   21   3  Age  Admission.Test.Score  High.School.Percentage
+##   21   4  Age  Admission.Test.Score  High.School.Percentage
+##   21   5  Age  Admission.Test.Score  High.School.Percentage
+##   22   1  Age  Admission.Test.Score  High.School.Percentage
+##   22   2  Age  Admission.Test.Score  High.School.Percentage
+##   22   3  Age  Admission.Test.Score  High.School.Percentage
+##   22   4  Age  Admission.Test.Score  High.School.Percentage
+##   22   5  Age  Admission.Test.Score  High.School.Percentage
+##   23   1  Age  Admission.Test.Score  High.School.Percentage
+##   23   2  Age  Admission.Test.Score  High.School.Percentage
+##   23   3  Age  Admission.Test.Score  High.School.Percentage
+##   23   4  Age  Admission.Test.Score  High.School.Percentage
+##   23   5  Age  Admission.Test.Score  High.School.Percentage
+##   24   1  Age  Admission.Test.Score  High.School.Percentage
+##   24   2  Age  Admission.Test.Score  High.School.Percentage
+##   24   3  Age  Admission.Test.Score  High.School.Percentage
+##   24   4  Age  Admission.Test.Score  High.School.Percentage
+##   24   5  Age  Admission.Test.Score  High.School.Percentage
+##   25   1  Age  Admission.Test.Score  High.School.Percentage
+##   25   2  Age  Admission.Test.Score  High.School.Percentage
+##   25   3  Age  Admission.Test.Score  High.School.Percentage
+##   25   4  Age  Admission.Test.Score  High.School.Percentage
+##   25   5  Age  Admission.Test.Score  High.School.Percentage
+##   26   1  Age  Admission.Test.Score  High.School.Percentage
+##   26   2  Age  Admission.Test.Score  High.School.Percentage
+##   26   3  Age  Admission.Test.Score  High.School.Percentage
+##   26   4  Age  Admission.Test.Score  High.School.Percentage
+##   26   5  Age  Admission.Test.Score  High.School.Percentage
+##   27   1  Age  Admission.Test.Score  High.School.Percentage
+##   27   2  Age  Admission.Test.Score  High.School.Percentage
+##   27   3  Age  Admission.Test.Score  High.School.Percentage
+##   27   4  Age  Admission.Test.Score  High.School.Percentage
+##   27   5  Age  Admission.Test.Score  High.School.Percentage
+##   28   1  Age  Admission.Test.Score  High.School.Percentage
+##   28   2  Age  Admission.Test.Score  High.School.Percentage
+##   28   3  Age  Admission.Test.Score  High.School.Percentage
+##   28   4  Age  Admission.Test.Score  High.School.Percentage
+##   28   5  Age  Admission.Test.Score  High.School.Percentage
+##   29   1  Age  Admission.Test.Score  High.School.Percentage
+##   29   2  Age  Admission.Test.Score  High.School.Percentage
+##   29   3  Age  Admission.Test.Score  High.School.Percentage
+##   29   4  Age  Admission.Test.Score  High.School.Percentage
+##   29   5  Age  Admission.Test.Score  High.School.Percentage
+##   30   1  Age  Admission.Test.Score  High.School.Percentage
+##   30   2  Age  Admission.Test.Score  High.School.Percentage
+##   30   3  Age  Admission.Test.Score  High.School.Percentage
+##   30   4  Age  Admission.Test.Score  High.School.Percentage
+##   30   5  Age  Admission.Test.Score  High.School.Percentage
+##   31   1  Age  Admission.Test.Score  High.School.Percentage
+##   31   2  Age  Admission.Test.Score  High.School.Percentage
+##   31   3  Age  Admission.Test.Score  High.School.Percentage
+##   31   4  Age  Admission.Test.Score  High.School.Percentage
+##   31   5  Age  Admission.Test.Score  High.School.Percentage
+##   32   1  Age  Admission.Test.Score  High.School.Percentage
+##   32   2  Age  Admission.Test.Score  High.School.Percentage
+##   32   3  Age  Admission.Test.Score  High.School.Percentage
+##   32   4  Age  Admission.Test.Score  High.School.Percentage
+##   32   5  Age  Admission.Test.Score  High.School.Percentage
+##   33   1  Age  Admission.Test.Score  High.School.Percentage
+##   33   2  Age  Admission.Test.Score  High.School.Percentage
+##   33   3  Age  Admission.Test.Score  High.School.Percentage
+##   33   4  Age  Admission.Test.Score  High.School.Percentage
+##   33   5  Age  Admission.Test.Score  High.School.Percentage
+##   34   1  Age  Admission.Test.Score  High.School.Percentage
+##   34   2  Age  Admission.Test.Score  High.School.Percentage
+##   34   3  Age  Admission.Test.Score  High.School.Percentage
+##   34   4  Age  Admission.Test.Score  High.School.Percentage
+##   34   5  Age  Admission.Test.Score  High.School.Percentage
+##   35   1  Age  Admission.Test.Score  High.School.Percentage
+##   35   2  Age  Admission.Test.Score  High.School.Percentage
+##   35   3  Age  Admission.Test.Score  High.School.Percentage
+##   35   4  Age  Admission.Test.Score  High.School.Percentage
+##   35   5  Age  Admission.Test.Score  High.School.Percentage
+##   36   1  Age  Admission.Test.Score  High.School.Percentage
+##   36   2  Age  Admission.Test.Score  High.School.Percentage
+##   36   3  Age  Admission.Test.Score  High.School.Percentage
+##   36   4  Age  Admission.Test.Score  High.School.Percentage
+##   36   5  Age  Admission.Test.Score  High.School.Percentage
+##   37   1  Age  Admission.Test.Score  High.School.Percentage
+##   37   2  Age  Admission.Test.Score  High.School.Percentage
+##   37   3  Age  Admission.Test.Score  High.School.Percentage
+##   37   4  Age  Admission.Test.Score  High.School.Percentage
+##   37   5  Age  Admission.Test.Score  High.School.Percentage
+##   38   1  Age  Admission.Test.Score  High.School.Percentage
+##   38   2  Age  Admission.Test.Score  High.School.Percentage
+##   38   3  Age  Admission.Test.Score  High.School.Percentage
+##   38   4  Age  Admission.Test.Score  High.School.Percentage
+##   38   5  Age  Admission.Test.Score  High.School.Percentage
+##   39   1  Age  Admission.Test.Score  High.School.Percentage
+##   39   2  Age  Admission.Test.Score  High.School.Percentage
+##   39   3  Age  Admission.Test.Score  High.School.Percentage
+##   39   4  Age  Admission.Test.Score  High.School.Percentage
+##   39   5  Age  Admission.Test.Score  High.School.Percentage
+##   40   1  Age  Admission.Test.Score  High.School.Percentage
+##   40   2  Age  Admission.Test.Score  High.School.Percentage
+##   40   3  Age  Admission.Test.Score  High.School.Percentage
+##   40   4  Age  Admission.Test.Score  High.School.Percentage
+##   40   5  Age  Admission.Test.Score  High.School.Percentage
+##   41   1  Age  Admission.Test.Score  High.School.Percentage
+##   41   2  Age  Admission.Test.Score  High.School.Percentage
+##   41   3  Age  Admission.Test.Score  High.School.Percentage
+##   41   4  Age  Admission.Test.Score  High.School.Percentage
+##   41   5  Age  Admission.Test.Score  High.School.Percentage
+##   42   1  Age  Admission.Test.Score  High.School.Percentage
+##   42   2  Age  Admission.Test.Score  High.School.Percentage
+##   42   3  Age  Admission.Test.Score  High.School.Percentage
+##   42   4  Age  Admission.Test.Score  High.School.Percentage
+##   42   5  Age  Admission.Test.Score  High.School.Percentage
+##   43   1  Age  Admission.Test.Score  High.School.Percentage
+##   43   2  Age  Admission.Test.Score  High.School.Percentage
+##   43   3  Age  Admission.Test.Score  High.School.Percentage
+##   43   4  Age  Admission.Test.Score  High.School.Percentage
+##   43   5  Age  Admission.Test.Score  High.School.Percentage
+##   44   1  Age  Admission.Test.Score  High.School.Percentage
+##   44   2  Age  Admission.Test.Score  High.School.Percentage
+##   44   3  Age  Admission.Test.Score  High.School.Percentage
+##   44   4  Age  Admission.Test.Score  High.School.Percentage
+##   44   5  Age  Admission.Test.Score  High.School.Percentage
+##   45   1  Age  Admission.Test.Score  High.School.Percentage
+##   45   2  Age  Admission.Test.Score  High.School.Percentage
+##   45   3  Age  Admission.Test.Score  High.School.Percentage
+##   45   4  Age  Admission.Test.Score  High.School.Percentage
+##   45   5  Age  Admission.Test.Score  High.School.Percentage
+##   46   1  Age  Admission.Test.Score  High.School.Percentage
+##   46   2  Age  Admission.Test.Score  High.School.Percentage
+##   46   3  Age  Admission.Test.Score  High.School.Percentage
+##   46   4  Age  Admission.Test.Score  High.School.Percentage
+##   46   5  Age  Admission.Test.Score  High.School.Percentage
+##   47   1  Age  Admission.Test.Score  High.School.Percentage
+##   47   2  Age  Admission.Test.Score  High.School.Percentage
+##   47   3  Age  Admission.Test.Score  High.School.Percentage
+##   47   4  Age  Admission.Test.Score  High.School.Percentage
+##   47   5  Age  Admission.Test.Score  High.School.Percentage
+##   48   1  Age  Admission.Test.Score  High.School.Percentage
+##   48   2  Age  Admission.Test.Score  High.School.Percentage
+##   48   3  Age  Admission.Test.Score  High.School.Percentage
+##   48   4  Age  Admission.Test.Score  High.School.Percentage
+##   48   5  Age  Admission.Test.Score  High.School.Percentage
+##   49   1  Age  Admission.Test.Score  High.School.Percentage
+##   49   2  Age  Admission.Test.Score  High.School.Percentage
+##   49   3  Age  Admission.Test.Score  High.School.Percentage
+##   49   4  Age  Admission.Test.Score  High.School.Percentage
+##   49   5  Age  Admission.Test.Score  High.School.Percentage
+##   50   1  Age  Admission.Test.Score  High.School.Percentage
+##   50   2  Age  Admission.Test.Score  High.School.Percentage
+##   50   3  Age  Admission.Test.Score  High.School.Percentage
+##   50   4  Age  Admission.Test.Score  High.School.Percentage
+##   50   5  Age  Admission.Test.Score  High.School.Percentage
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(cekData1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Class: mids
+## Number of multiple imputations:  5 
+## Imputation methods:
+##                    Age   Admission.Test.Score High.School.Percentage 
+##                  "pmm"                  "pmm"                  "pmm" 
+## PredictorMatrix:
+##                        Age Admission.Test.Score High.School.Percentage
+## Age                      0                    1                      1
+## Admission.Test.Score     1                    0                      1
+## High.School.Percentage   1                    1                      0
+\end{verbatim}
+
+Inilah bagian inti dari pekerjaan kami. kami menggunakan fungsi mice()
+untuk melakukan imputasi, yaitu proses mengisi data yang hilang dengan
+nilai yang paling mungkin. Perintah cekData1 \textless- mice(data1, m=5,
+maxit=50, meth=`pmm', seed=500) memiliki beberapa bagian penting: m=5:
+Artinya kami tidak hanya membuat satu versi dataset lengkap, melainkan
+lima versi. Ini adalah konsep utama dari multiple imputation, karena
+kami tidak bisa 100\% yakin nilai mana yang benar, jadi kami membuat
+beberapa kemungkinan. maxit=50: Ini adalah jumlah iterasi atau
+pengulangan yang dilakukan algoritma untuk menemukan nilai isian yang
+paling cocok. meth=`pmm': Ini adalah metode yang digunakan, yaitu
+Predictive Mean Matching. Sederhananya, metode ini akan mencari baris
+data lain yang paling mirip dengan baris data yang datanya hilang, lalu
+``meminjam'' nilai dari baris yang mirip tersebut untuk mengisi
+kekosongan. Ini adalah metode yang bagus karena memastikan nilai
+isiannya masuk akal. seed=500: Ini digunakan agar hasil imputasi bisa
+diulang kembali (reproducible). Output panjang yang muncul setelahnya
+menunjukkan proses algoritma MICE bekerja dalam setiap iterasi untuk
+kelima set data. Setelah proses selesai, kami menjalankan
+summary(cekData1) yang memberikan ringkasan, termasuk matriks prediktor
+yang menunjukkan variabel mana yang digunakan untuk memprediksi nilai
+hilang di variabel lain.
+
+\section{Mengambil \& Melihat Imputasi
+1}\label{mengambil-melihat-imputasi-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Datakomplit1 }\OtherTok{\textless{}{-}} \FunctionTok{complete}\NormalTok{(cekData1,}\DecValTok{1}\NormalTok{)}
+\NormalTok{Datakomplit1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage
+## 1    24                   50                  68.90
+## 2    21                   99                  60.73
+## 3    17                   89                  99.80
+## 4    17                   55                  85.29
+## 5    20                   65                  61.13
+## 6    23                   99                  93.36
+## 7    18                   96                  97.31
+## 8    20                   82                  55.67
+## 9    17                   64                  64.88
+## 10   18                   53                  98.98
+## 11   17                   78                 -10.00
+## 12   18                   89                  60.73
+## 13   19                   66                  88.17
+## 14   21                   62                  79.03
+## 15   22                   86                  50.77
+## 16   19                   84                  97.19
+## 17   23                   61                  74.08
+## 18   17                   96                  93.34
+## 19   19                   74                  70.26
+## 20   19                   84                  63.04
+## 21   22                   77                  94.02
+## 22   17                   79                  73.23
+## 23   18                   53                  98.98
+## 24   -1                  101                  54.59
+## 25   21                   82                  97.21
+## 26   18                   95                  56.43
+## 27   20                   76                  69.27
+## 28   20                   96                  62.44
+## 29   17                   89                  78.57
+## 30   22                   57                  68.90
+## 31   17                   74                  56.38
+## 32   19                   -5                  61.91
+## 33   24                   65                  91.14
+## 34   24                   66                  74.80
+## 35   24                   58                  85.41
+## 36   23                   51                  92.36
+## 37   24                   94                  98.43
+## 38   21                   89                  82.57
+## 39   17                   74                  56.38
+## 40   23                   50                  85.25
+## 41   23                   78                  75.05
+## 42   22                   50                  88.36
+## 43   21                   63                  74.83
+## 44   21                   99                  60.73
+## 45   19                   52                  78.67
+## 46   17                   95                  68.89
+## 47   24                   84                  94.33
+## 48   19                   74                 110.50
+## 49   23                   53                  75.05
+## 50   18                   68                  65.57
+## 51   -1                   61                  69.48
+## 52   20                   73                  62.50
+## 53   21                   62                  79.03
+## 54   23                   98                  76.97
+## 55   22                   72                  97.84
+## 56   19                   68                  93.16
+## 57   18                   52                  91.02
+## 58   23                   79                  52.39
+## 59   20                   70                  93.36
+## 60   23                   97                  70.90
+## 61   19                   54                  52.79
+## 62   22                   99                  86.58
+## 63   23                   93                  90.35
+## 64   20                   75                  79.59
+## 65   23                   97                  54.71
+## 66   17                   71                  54.16
+## 67   24                   79                  75.67
+## 68   17                   98                   0.00
+## 69   22                   51                  69.83
+## 70   17                   75                  78.43
+## 71   17                   73                  63.70
+## 72   20                   77                  52.67
+## 73   21                   95                  84.20
+## 74   18                   80                  81.30
+## 75   23                   98                  94.33
+## 76   21                   73                  96.67
+## 77   22                   90                  63.04
+## 78   18                   89                  71.30
+## 79   20                   91                  91.03
+## 80   19                   81                  67.75
+## 81   18                   72                  67.51
+## 82   17                   89                  82.57
+## 83   24                   97                  62.68
+## 84   20                   96                  51.95
+## 85   18                   99                  94.59
+## 86   22                   88                  98.38
+## 87   22                   69                  83.99
+## 88   17                   81                  81.82
+## 89   17                   55                  85.29
+## 90   -1                   66                  79.07
+## 91   17                   78                  77.40
+## 92   22                  150                  77.69
+## 93   20                   86                  89.06
+## 94   22                   51                  67.03
+## 95   22                   82                  78.30
+## 96   18                   84                  91.92
+## 97   19                   99                  67.75
+## 98   20                   72                  66.83
+## 99   23                   82                  83.86
+## 100  19                   72                  64.88
+## 101  22                   65                  76.72
+## 102  24                   72                  90.05
+## 103  22                   81                  68.86
+## 104  19                   96                  40.70
+## 105  22                   95                  60.33
+## 106  17                   56                  93.36
+## 107  21                   91                  57.33
+## 108  20                   98                  54.59
+## 109  24                   83                  97.93
+## 110  18                   72                  67.51
+## 111  22                   99                  86.58
+## 112  24                   71                  74.65
+## 113  17                   82                  67.09
+## 114  -1                   84                  58.77
+## 115  17                   92                  51.96
+## 116  23                   94                  87.05
+## 117  23                   66                  86.50
+## 118  24                   77                  67.32
+## 119  22                   74                  90.56
+## 120  23                   94                  61.93
+## 121  24                   94                  98.43
+## 122  23                   77                  57.93
+## 123  17                   75                  78.43
+## 124  18                   93                  99.80
+## 125  22                   83                  71.78
+## 126  18                   98                  61.83
+## 127  17                   91                  71.17
+## 128  24                   79                  75.67
+## 129  19                   75                  63.03
+## 130  19                   79                  91.85
+## 131  20                   51                  85.41
+## 132  17                   78                  82.49
+## 133  20                   58                  96.83
+## 134  20                   71                  80.91
+## 135  24                   74                  74.13
+## 136  24                   55                  97.46
+## 137  20                   82                  67.42
+## 138  21                   84                  97.21
+## 139  23                   83                  66.51
+## 140  19                   96                  56.43
+## 141  23                   51                  92.36
+## 142  21                   76                  67.32
+## 143  22                   91                  84.08
+## 144  19                   81                  71.72
+## 145  21                   53                  92.36
+## 146  23                   93                  98.71
+## 147  17                   68                  61.66
+## 148  24                   71                  83.84
+## 149  24                   50                  87.00
+## 150  21                   86                  95.38
+## 151  24                   89                  84.64
+## 152  20                   95                  52.40
+## 153  19                   85                  78.09
+## 154  17                   81                  84.40
+## 155  21                   98                  50.86
+## 156  -1                   91                  80.12
+## 157  17                   88                  86.85
+\end{verbatim}
+
+Setelah proses mice() selesai, kami sekarang punya lima versi dataset
+yang sudah lengkap. Untuk melihat hasilnya, kami perlu mengambil salah
+satunya. Dengan perintah Datakomplit1 \textless- complete(cekData1, 1),
+kami mengambil versi pertama dari dataset yang sudah diimputasi dan
+menyimpannya ke dalam variabel baru bernama Datakomplit1. Ketika
+Datakomplit1 ditampilkan, kami bisa melihat bahwa semua nilai NA yang
+sebelumnya ada kini sudah terisi dengan angka. Sebagai contoh, pada
+baris ke-3, kolom High.School.Percentage yang tadinya NA kini terisi
+nilai 99.80. Proses ini dilakukan untuk semua data yang hilang, sehingga
+kami mendapatkan dataset yang utuh.
+
+\section{Imputasi Data Hilang 2
+(Perbandingan)}\label{imputasi-data-hilang-2-perbandingan}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cekData2 }\OtherTok{\textless{}{-}} \FunctionTok{mice}\NormalTok{(data1,}\AttributeTok{m=}\DecValTok{5}\NormalTok{,}\AttributeTok{maxit=}\DecValTok{40}\NormalTok{,}\AttributeTok{meth=}\StringTok{\textquotesingle{}pmm\textquotesingle{}}\NormalTok{,}\AttributeTok{seed=}\DecValTok{500}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  iter imp variable
+##   1   1  Age  Admission.Test.Score  High.School.Percentage
+##   1   2  Age  Admission.Test.Score  High.School.Percentage
+##   1   3  Age  Admission.Test.Score  High.School.Percentage
+##   1   4  Age  Admission.Test.Score  High.School.Percentage
+##   1   5  Age  Admission.Test.Score  High.School.Percentage
+##   2   1  Age  Admission.Test.Score  High.School.Percentage
+##   2   2  Age  Admission.Test.Score  High.School.Percentage
+##   2   3  Age  Admission.Test.Score  High.School.Percentage
+##   2   4  Age  Admission.Test.Score  High.School.Percentage
+##   2   5  Age  Admission.Test.Score  High.School.Percentage
+##   3   1  Age  Admission.Test.Score  High.School.Percentage
+##   3   2  Age  Admission.Test.Score  High.School.Percentage
+##   3   3  Age  Admission.Test.Score  High.School.Percentage
+##   3   4  Age  Admission.Test.Score  High.School.Percentage
+##   3   5  Age  Admission.Test.Score  High.School.Percentage
+##   4   1  Age  Admission.Test.Score  High.School.Percentage
+##   4   2  Age  Admission.Test.Score  High.School.Percentage
+##   4   3  Age  Admission.Test.Score  High.School.Percentage
+##   4   4  Age  Admission.Test.Score  High.School.Percentage
+##   4   5  Age  Admission.Test.Score  High.School.Percentage
+##   5   1  Age  Admission.Test.Score  High.School.Percentage
+##   5   2  Age  Admission.Test.Score  High.School.Percentage
+##   5   3  Age  Admission.Test.Score  High.School.Percentage
+##   5   4  Age  Admission.Test.Score  High.School.Percentage
+##   5   5  Age  Admission.Test.Score  High.School.Percentage
+##   6   1  Age  Admission.Test.Score  High.School.Percentage
+##   6   2  Age  Admission.Test.Score  High.School.Percentage
+##   6   3  Age  Admission.Test.Score  High.School.Percentage
+##   6   4  Age  Admission.Test.Score  High.School.Percentage
+##   6   5  Age  Admission.Test.Score  High.School.Percentage
+##   7   1  Age  Admission.Test.Score  High.School.Percentage
+##   7   2  Age  Admission.Test.Score  High.School.Percentage
+##   7   3  Age  Admission.Test.Score  High.School.Percentage
+##   7   4  Age  Admission.Test.Score  High.School.Percentage
+##   7   5  Age  Admission.Test.Score  High.School.Percentage
+##   8   1  Age  Admission.Test.Score  High.School.Percentage
+##   8   2  Age  Admission.Test.Score  High.School.Percentage
+##   8   3  Age  Admission.Test.Score  High.School.Percentage
+##   8   4  Age  Admission.Test.Score  High.School.Percentage
+##   8   5  Age  Admission.Test.Score  High.School.Percentage
+##   9   1  Age  Admission.Test.Score  High.School.Percentage
+##   9   2  Age  Admission.Test.Score  High.School.Percentage
+##   9   3  Age  Admission.Test.Score  High.School.Percentage
+##   9   4  Age  Admission.Test.Score  High.School.Percentage
+##   9   5  Age  Admission.Test.Score  High.School.Percentage
+##   10   1  Age  Admission.Test.Score  High.School.Percentage
+##   10   2  Age  Admission.Test.Score  High.School.Percentage
+##   10   3  Age  Admission.Test.Score  High.School.Percentage
+##   10   4  Age  Admission.Test.Score  High.School.Percentage
+##   10   5  Age  Admission.Test.Score  High.School.Percentage
+##   11   1  Age  Admission.Test.Score  High.School.Percentage
+##   11   2  Age  Admission.Test.Score  High.School.Percentage
+##   11   3  Age  Admission.Test.Score  High.School.Percentage
+##   11   4  Age  Admission.Test.Score  High.School.Percentage
+##   11   5  Age  Admission.Test.Score  High.School.Percentage
+##   12   1  Age  Admission.Test.Score  High.School.Percentage
+##   12   2  Age  Admission.Test.Score  High.School.Percentage
+##   12   3  Age  Admission.Test.Score  High.School.Percentage
+##   12   4  Age  Admission.Test.Score  High.School.Percentage
+##   12   5  Age  Admission.Test.Score  High.School.Percentage
+##   13   1  Age  Admission.Test.Score  High.School.Percentage
+##   13   2  Age  Admission.Test.Score  High.School.Percentage
+##   13   3  Age  Admission.Test.Score  High.School.Percentage
+##   13   4  Age  Admission.Test.Score  High.School.Percentage
+##   13   5  Age  Admission.Test.Score  High.School.Percentage
+##   14   1  Age  Admission.Test.Score  High.School.Percentage
+##   14   2  Age  Admission.Test.Score  High.School.Percentage
+##   14   3  Age  Admission.Test.Score  High.School.Percentage
+##   14   4  Age  Admission.Test.Score  High.School.Percentage
+##   14   5  Age  Admission.Test.Score  High.School.Percentage
+##   15   1  Age  Admission.Test.Score  High.School.Percentage
+##   15   2  Age  Admission.Test.Score  High.School.Percentage
+##   15   3  Age  Admission.Test.Score  High.School.Percentage
+##   15   4  Age  Admission.Test.Score  High.School.Percentage
+##   15   5  Age  Admission.Test.Score  High.School.Percentage
+##   16   1  Age  Admission.Test.Score  High.School.Percentage
+##   16   2  Age  Admission.Test.Score  High.School.Percentage
+##   16   3  Age  Admission.Test.Score  High.School.Percentage
+##   16   4  Age  Admission.Test.Score  High.School.Percentage
+##   16   5  Age  Admission.Test.Score  High.School.Percentage
+##   17   1  Age  Admission.Test.Score  High.School.Percentage
+##   17   2  Age  Admission.Test.Score  High.School.Percentage
+##   17   3  Age  Admission.Test.Score  High.School.Percentage
+##   17   4  Age  Admission.Test.Score  High.School.Percentage
+##   17   5  Age  Admission.Test.Score  High.School.Percentage
+##   18   1  Age  Admission.Test.Score  High.School.Percentage
+##   18   2  Age  Admission.Test.Score  High.School.Percentage
+##   18   3  Age  Admission.Test.Score  High.School.Percentage
+##   18   4  Age  Admission.Test.Score  High.School.Percentage
+##   18   5  Age  Admission.Test.Score  High.School.Percentage
+##   19   1  Age  Admission.Test.Score  High.School.Percentage
+##   19   2  Age  Admission.Test.Score  High.School.Percentage
+##   19   3  Age  Admission.Test.Score  High.School.Percentage
+##   19   4  Age  Admission.Test.Score  High.School.Percentage
+##   19   5  Age  Admission.Test.Score  High.School.Percentage
+##   20   1  Age  Admission.Test.Score  High.School.Percentage
+##   20   2  Age  Admission.Test.Score  High.School.Percentage
+##   20   3  Age  Admission.Test.Score  High.School.Percentage
+##   20   4  Age  Admission.Test.Score  High.School.Percentage
+##   20   5  Age  Admission.Test.Score  High.School.Percentage
+##   21   1  Age  Admission.Test.Score  High.School.Percentage
+##   21   2  Age  Admission.Test.Score  High.School.Percentage
+##   21   3  Age  Admission.Test.Score  High.School.Percentage
+##   21   4  Age  Admission.Test.Score  High.School.Percentage
+##   21   5  Age  Admission.Test.Score  High.School.Percentage
+##   22   1  Age  Admission.Test.Score  High.School.Percentage
+##   22   2  Age  Admission.Test.Score  High.School.Percentage
+##   22   3  Age  Admission.Test.Score  High.School.Percentage
+##   22   4  Age  Admission.Test.Score  High.School.Percentage
+##   22   5  Age  Admission.Test.Score  High.School.Percentage
+##   23   1  Age  Admission.Test.Score  High.School.Percentage
+##   23   2  Age  Admission.Test.Score  High.School.Percentage
+##   23   3  Age  Admission.Test.Score  High.School.Percentage
+##   23   4  Age  Admission.Test.Score  High.School.Percentage
+##   23   5  Age  Admission.Test.Score  High.School.Percentage
+##   24   1  Age  Admission.Test.Score  High.School.Percentage
+##   24   2  Age  Admission.Test.Score  High.School.Percentage
+##   24   3  Age  Admission.Test.Score  High.School.Percentage
+##   24   4  Age  Admission.Test.Score  High.School.Percentage
+##   24   5  Age  Admission.Test.Score  High.School.Percentage
+##   25   1  Age  Admission.Test.Score  High.School.Percentage
+##   25   2  Age  Admission.Test.Score  High.School.Percentage
+##   25   3  Age  Admission.Test.Score  High.School.Percentage
+##   25   4  Age  Admission.Test.Score  High.School.Percentage
+##   25   5  Age  Admission.Test.Score  High.School.Percentage
+##   26   1  Age  Admission.Test.Score  High.School.Percentage
+##   26   2  Age  Admission.Test.Score  High.School.Percentage
+##   26   3  Age  Admission.Test.Score  High.School.Percentage
+##   26   4  Age  Admission.Test.Score  High.School.Percentage
+##   26   5  Age  Admission.Test.Score  High.School.Percentage
+##   27   1  Age  Admission.Test.Score  High.School.Percentage
+##   27   2  Age  Admission.Test.Score  High.School.Percentage
+##   27   3  Age  Admission.Test.Score  High.School.Percentage
+##   27   4  Age  Admission.Test.Score  High.School.Percentage
+##   27   5  Age  Admission.Test.Score  High.School.Percentage
+##   28   1  Age  Admission.Test.Score  High.School.Percentage
+##   28   2  Age  Admission.Test.Score  High.School.Percentage
+##   28   3  Age  Admission.Test.Score  High.School.Percentage
+##   28   4  Age  Admission.Test.Score  High.School.Percentage
+##   28   5  Age  Admission.Test.Score  High.School.Percentage
+##   29   1  Age  Admission.Test.Score  High.School.Percentage
+##   29   2  Age  Admission.Test.Score  High.School.Percentage
+##   29   3  Age  Admission.Test.Score  High.School.Percentage
+##   29   4  Age  Admission.Test.Score  High.School.Percentage
+##   29   5  Age  Admission.Test.Score  High.School.Percentage
+##   30   1  Age  Admission.Test.Score  High.School.Percentage
+##   30   2  Age  Admission.Test.Score  High.School.Percentage
+##   30   3  Age  Admission.Test.Score  High.School.Percentage
+##   30   4  Age  Admission.Test.Score  High.School.Percentage
+##   30   5  Age  Admission.Test.Score  High.School.Percentage
+##   31   1  Age  Admission.Test.Score  High.School.Percentage
+##   31   2  Age  Admission.Test.Score  High.School.Percentage
+##   31   3  Age  Admission.Test.Score  High.School.Percentage
+##   31   4  Age  Admission.Test.Score  High.School.Percentage
+##   31   5  Age  Admission.Test.Score  High.School.Percentage
+##   32   1  Age  Admission.Test.Score  High.School.Percentage
+##   32   2  Age  Admission.Test.Score  High.School.Percentage
+##   32   3  Age  Admission.Test.Score  High.School.Percentage
+##   32   4  Age  Admission.Test.Score  High.School.Percentage
+##   32   5  Age  Admission.Test.Score  High.School.Percentage
+##   33   1  Age  Admission.Test.Score  High.School.Percentage
+##   33   2  Age  Admission.Test.Score  High.School.Percentage
+##   33   3  Age  Admission.Test.Score  High.School.Percentage
+##   33   4  Age  Admission.Test.Score  High.School.Percentage
+##   33   5  Age  Admission.Test.Score  High.School.Percentage
+##   34   1  Age  Admission.Test.Score  High.School.Percentage
+##   34   2  Age  Admission.Test.Score  High.School.Percentage
+##   34   3  Age  Admission.Test.Score  High.School.Percentage
+##   34   4  Age  Admission.Test.Score  High.School.Percentage
+##   34   5  Age  Admission.Test.Score  High.School.Percentage
+##   35   1  Age  Admission.Test.Score  High.School.Percentage
+##   35   2  Age  Admission.Test.Score  High.School.Percentage
+##   35   3  Age  Admission.Test.Score  High.School.Percentage
+##   35   4  Age  Admission.Test.Score  High.School.Percentage
+##   35   5  Age  Admission.Test.Score  High.School.Percentage
+##   36   1  Age  Admission.Test.Score  High.School.Percentage
+##   36   2  Age  Admission.Test.Score  High.School.Percentage
+##   36   3  Age  Admission.Test.Score  High.School.Percentage
+##   36   4  Age  Admission.Test.Score  High.School.Percentage
+##   36   5  Age  Admission.Test.Score  High.School.Percentage
+##   37   1  Age  Admission.Test.Score  High.School.Percentage
+##   37   2  Age  Admission.Test.Score  High.School.Percentage
+##   37   3  Age  Admission.Test.Score  High.School.Percentage
+##   37   4  Age  Admission.Test.Score  High.School.Percentage
+##   37   5  Age  Admission.Test.Score  High.School.Percentage
+##   38   1  Age  Admission.Test.Score  High.School.Percentage
+##   38   2  Age  Admission.Test.Score  High.School.Percentage
+##   38   3  Age  Admission.Test.Score  High.School.Percentage
+##   38   4  Age  Admission.Test.Score  High.School.Percentage
+##   38   5  Age  Admission.Test.Score  High.School.Percentage
+##   39   1  Age  Admission.Test.Score  High.School.Percentage
+##   39   2  Age  Admission.Test.Score  High.School.Percentage
+##   39   3  Age  Admission.Test.Score  High.School.Percentage
+##   39   4  Age  Admission.Test.Score  High.School.Percentage
+##   39   5  Age  Admission.Test.Score  High.School.Percentage
+##   40   1  Age  Admission.Test.Score  High.School.Percentage
+##   40   2  Age  Admission.Test.Score  High.School.Percentage
+##   40   3  Age  Admission.Test.Score  High.School.Percentage
+##   40   4  Age  Admission.Test.Score  High.School.Percentage
+##   40   5  Age  Admission.Test.Score  High.School.Percentage
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(cekData2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Class: mids
+## Number of multiple imputations:  5 
+## Imputation methods:
+##                    Age   Admission.Test.Score High.School.Percentage 
+##                  "pmm"                  "pmm"                  "pmm" 
+## PredictorMatrix:
+##                        Age Admission.Test.Score High.School.Percentage
+## Age                      0                    1                      1
+## Admission.Test.Score     1                    0                      1
+## High.School.Percentage   1                    1                      0
+\end{verbatim}
+
+Selanjutnya, kami melakukan proses imputasi sekali lagi dan menyimpannya
+di cekData2, kali ini dengan maxit=40. Ini mungkin dilakukan untuk
+tujuan perbandingan atau sekadar eksperimen untuk melihat apakah hasil
+dengan iterasi yang sedikit berbeda akan jauh berbeda. Prosesnya sama
+persis seperti sebelumnya, hanya saja jumlah iterasinya sedikit lebih
+sedikit. Hasilnya kemudian diambil juga versi pertamanya dan disimpan di
+Datakomplit2.
+
+\section{Menampilkan Hasil Imputasi ke
+2}\label{menampilkan-hasil-imputasi-ke-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Datakomplit2 }\OtherTok{\textless{}{-}} \FunctionTok{complete}\NormalTok{(cekData2,}\DecValTok{1}\NormalTok{)}
+\NormalTok{Datakomplit2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage
+## 1    24                   50                  68.90
+## 2    21                   99                  60.73
+## 3    17                   89                  86.58
+## 4    17                   55                  85.29
+## 5    20                   65                  61.13
+## 6    23                   79                  92.36
+## 7    18                   74                  97.31
+## 8    20                   82                  55.67
+## 9    17                   64                  93.36
+## 10   18                   53                  98.98
+## 11   17                   78                 -10.00
+## 12   18                   89                  63.03
+## 13   19                   66                  88.17
+## 14   21                   62                  79.03
+## 15   22                   86                  50.77
+## 16   19                   84                  97.19
+## 17   23                   61                  74.08
+## 18   17                   96                  93.34
+## 19   19                   74                  70.26
+## 20   19                   84                  96.67
+## 21   22                   77                  94.02
+## 22   20                   79                  73.23
+## 23   18                   53                  98.98
+## 24   -1                  101                  54.59
+## 25   21                   82                  97.21
+## 26   18                   93                  97.31
+## 27   20                   76                  69.27
+## 28   20                   96                  62.44
+## 29   17                   89                  78.57
+## 30   22                   57                  68.90
+## 31   17                   74                  56.38
+## 32   19                   -5                  61.91
+## 33   24                   65                  91.14
+## 34   24                   66                  74.80
+## 35   24                   58                  85.41
+## 36   23                   51                  92.36
+## 37   24                   94                  98.43
+## 38   21                   89                  82.57
+## 39   17                   74                  56.38
+## 40   23                   50                  85.25
+## 41   23                   78                  75.05
+## 42   22                   50                  88.36
+## 43   21                   63                  74.83
+## 44   21                   99                  60.73
+## 45   19                   52                  78.67
+## 46   17                   95                  68.89
+## 47   24                   84                  94.33
+## 48   19                   74                 110.50
+## 49   23                   72                  75.05
+## 50   18                   68                  65.57
+## 51   -1                   61                  69.48
+## 52   20                   73                  62.50
+## 53   21                   62                  79.03
+## 54   23                   98                  76.97
+## 55   22                   72                  97.84
+## 56   19                   68                  93.16
+## 57   18                   52                  91.02
+## 58   23                   79                  52.39
+## 59   20                   70                  93.36
+## 60   23                   97                  70.90
+## 61   19                   54                  52.79
+## 62   22                   99                  86.58
+## 63   23                   93                  90.35
+## 64   20                   75                  79.59
+## 65   23                   97                  54.71
+## 66   17                   71                  54.16
+## 67   24                   79                  75.67
+## 68   17                   79                   0.00
+## 69   22                   68                  69.83
+## 70   17                   75                  78.43
+## 71   17                   73                  63.70
+## 72   20                   77                  52.67
+## 73   21                   95                  84.20
+## 74   18                   80                  81.30
+## 75   23                   98                  83.84
+## 76   21                   73                  96.67
+## 77   22                   90                  63.04
+## 78   18                   89                  71.30
+## 79   20                   91                  91.03
+## 80   19                   81                  67.75
+## 81   18                   72                  67.51
+## 82   23                   89                  82.57
+## 83   24                   97                  62.68
+## 84   20                   96                  51.95
+## 85   19                   99                  94.59
+## 86   22                   88                  98.38
+## 87   22                   69                  83.99
+## 88   17                   81                  81.82
+## 89   17                   55                  85.29
+## 90   -1                   66                  79.07
+## 91   17                   78                  77.40
+## 92   22                  150                  77.69
+## 93   20                   86                  89.06
+## 94   22                   51                  67.03
+## 95   22                   82                  78.30
+## 96   18                   84                  91.92
+## 97   19                  101                  67.75
+## 98   20                   72                  66.83
+## 99   23                   82                  83.86
+## 100  19                   72                  64.88
+## 101  22                   65                  76.72
+## 102  24                   72                  90.05
+## 103  22                   81                  68.86
+## 104  19                   96                  40.70
+## 105  22                   95                  60.33
+## 106  17                   56                  93.36
+## 107  21                   91                  57.33
+## 108  20                   98                  54.59
+## 109  24                   83                  97.93
+## 110  18                   72                  67.51
+## 111  22                   99                  86.58
+## 112  24                   71                  74.65
+## 113  17                   82                  67.09
+## 114  -1                   84                  58.77
+## 115  17                   92                  51.96
+## 116  23                   94                  87.05
+## 117  23                   53                  86.50
+## 118  24                   77                  67.32
+## 119  22                   74                  90.56
+## 120  23                   94                  61.93
+## 121  24                   94                  98.43
+## 122  23                   77                  57.93
+## 123  17                   75                  78.43
+## 124  18                   93                  99.80
+## 125  20                   83                  71.78
+## 126  18                   65                  61.83
+## 127  17                   91                  71.17
+## 128  24                   79                  75.67
+## 129  19                   75                  63.03
+## 130  19                   79                  91.85
+## 131  20                   51                  86.50
+## 132  17                   78                  82.49
+## 133  20                   58                  96.83
+## 134  20                   71                  80.91
+## 135  24                   74                  74.13
+## 136  22                   55                  97.46
+## 137  18                   82                  67.42
+## 138  21                   84                  97.21
+## 139  23                   83                  66.51
+## 140  19                   79                  56.43
+## 141  23                   51                  92.36
+## 142  21                   76                  74.80
+## 143  22                   91                  84.08
+## 144  19                   81                  71.72
+## 145  21                   53                  85.25
+## 146  23                   93                  98.71
+## 147  17                   68                  61.66
+## 148  24                   71                  83.84
+## 149  24                   50                  87.00
+## 150  21                   86                  95.38
+## 151  22                   89                  84.64
+## 152  20                   95                  52.40
+## 153  19                   85                  78.09
+## 154  17                   81                  84.40
+## 155  21                   98                  50.86
+## 156  -1                   91                  80.12
+## 157  17                   88                  86.85
+\end{verbatim}
+
+\section{Verifikasi Akhir: Memastikan Data Sudah
+Bersih}\label{verifikasi-akhir-memastikan-data-sudah-bersih}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{md.pattern}\NormalTok{(Datakomplit1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  /\     /\
+## {  `---'  }
+## {  O   O  }
+## ==>  V <==  No need for mice. This data set is completely observed.
+##  \  \|/  /
+##   `-----'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-8-1.pdf}}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage  
+## 157   1                    1                      1 0
+##       0                    0                      0 0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(VIM)}
+\NormalTok{aggr\_plot }\OtherTok{\textless{}{-}} \FunctionTok{aggr}\NormalTok{(Datakomplit1, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}navyblue\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{), }\AttributeTok{numbers=}\ConstantTok{TRUE}\NormalTok{,}
+ \AttributeTok{sortVars=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{labels=}\FunctionTok{names}\NormalTok{(Datakomplit1), }\AttributeTok{cex.axis=}\NormalTok{.}\DecValTok{7}\NormalTok{,}
+ \AttributeTok{gap=}\DecValTok{3}\NormalTok{, }\AttributeTok{ylab=}\FunctionTok{c}\NormalTok{(}\StringTok{"Histogram of missing data"}\NormalTok{,}\StringTok{"Pattern"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-9-1.pdf}}
+
+\begin{verbatim}
+## 
+##  Variables sorted by number of missings: 
+##                Variable Count
+##                     Age     0
+##    Admission.Test.Score     0
+##  High.School.Percentage     0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{md.pattern}\NormalTok{(Datakomplit2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  /\     /\
+## {  `---'  }
+## {  O   O  }
+## ==>  V <==  No need for mice. This data set is completely observed.
+##  \  \|/  /
+##   `-----'
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-10-1.pdf}}
+
+\begin{verbatim}
+##     Age Admission.Test.Score High.School.Percentage  
+## 157   1                    1                      1 0
+##       0                    0                      0 0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(VIM)}
+\NormalTok{aggr\_plot }\OtherTok{\textless{}{-}} \FunctionTok{aggr}\NormalTok{(Datakomplit2, }\AttributeTok{col=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}navyblue\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{), }\AttributeTok{numbers=}\ConstantTok{TRUE}\NormalTok{,}
+ \AttributeTok{sortVars=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{labels=}\FunctionTok{names}\NormalTok{(Datakomplit2), }\AttributeTok{cex.axis=}\NormalTok{.}\DecValTok{7}\NormalTok{,}
+ \AttributeTok{gap=}\DecValTok{3}\NormalTok{, }\AttributeTok{ylab=}\FunctionTok{c}\NormalTok{(}\StringTok{"Histogram of missing data"}\NormalTok{,}\StringTok{"Pattern"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{SD-A1_MV_164241025_164241057_files/figure-latex/unnamed-chunk-11-1.pdf}}
+
+\begin{verbatim}
+## 
+##  Variables sorted by number of missings: 
+##                Variable Count
+##                     Age     0
+##    Admission.Test.Score     0
+##  High.School.Percentage     0
+\end{verbatim}
+
+Langkah terakhir dan yang paling penting adalah memastikan bahwa
+pekerjaan kami berhasil. kami kembali menjalankan
+md.pattern(Datakomplit1), aggr(Datakomplit1), md.pattern(Datakomplit2)
+dan aggr(Datakomplit2) pada dataset yang sudah diimputasi (Datakomplit1
+dan Datakomplit2). Hasilnya sangat memuaskan. Output md.pattern
+menunjukkan pesan ``No need for mice. This data set is completely
+observed,'' yang artinya tidak ada lagi data yang perlu diimputasi.
+Demikian pula, plot dari aggr menunjukkan satu blok biru besar yang
+menandakan 100\% data sudah terisi dan tidak ada lagi data yang hilang.
+Ini adalah konfirmasi visual bahwa dataset Datakomplit1 dan Datakomplit2
+sekarang sudah bersih dari nilai NA dan siap untuk analisis statistik
+lebih lanjut.
+
+\end{document}

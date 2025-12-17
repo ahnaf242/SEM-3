@@ -1,0 +1,92 @@
+---
+title: "Handling Missing Values"
+author: "Christoper Hendri Wijaya (164241057) & Ahnaf Umar (164241025)"
+date: "2025-11-10"
+output:
+  word_document: default
+  pdf_document: default
+---
+
+# Load Dataset
+```{r}
+library(mice)
+setwd("D:/SEM 3/EVD")
+data1 <- read.csv("student_admission_record_dirty.csv")
+data1 <- data1[-c(1,3,6,7)]
+data1
+```
+Setelah data dimuat dan beberapa kolom yang tidak diperlukan dibuang, kami mendapatkan dataset data1 yang berisi tiga variabel: Age (Umur), Admission.Test.Score (Skor Tes Masuk), dan High.School.Percentage (Persentase Nilai SMA).
+Dari hasil yang ditampilkan, kami bisa langsung melihat masalah utama pada data ini: banyak sekali nilai NA (Not Available). Ini menandakan ada banyak data yang kosong atau hilang. Selain itu, ada juga beberapa data yang aneh (kemungkinan outlier atau salah input), seperti Age = -1, Admission.Test.Score = -5 atau 150, dan High.School.Percentage = -10.00. Data-data aneh ini juga perlu perhatian, tapi fokus utama kami sekarang adalah menangani nilai NA.
+
+# Data yang Hilang 
+```{r}
+md.pattern(data1)
+```
+Sebelum kami bisa memperbaiki data yang hilang, kami harus tahu dulu seberapa parah masalahnya dan di mana saja data itu hilang. Untuk itu, kami menggunakan fungsi md.pattern(data1). Fungsi ini memberikan ringkasan pola kehilangan data dalam bentuk tabel dan plot sederhana. Dari outputnya, kami bisa membaca bahwa ada 127 baris data yang datanya lengkap di semua kolom. Namun, ada juga 9 baris yang hanya kehilangan data di kolom High.School.Percentage, 9 baris lain yang hanya kehilangan data di Admission.Test.Score, dan seterusnya. Ini membantu kami memahami kombinasi kolom mana yang seringkali hilang bersamaan.
+
+# VIM
+```{r}
+library(VIM)
+aggr_plot <- aggr(data1, col=c('navyblue','red'), numbers=TRUE,
+ sortVars=TRUE, labels=names(data1), cex.axis=.7,
+ gap=3, ylab=c("Histogram of missing data","Pattern"))
+```
+Untuk mendapatkan visualisasi yang lebih baik, k memuat paket lain yaitu VIM dan menggunakan fungsi aggr(). Plot yang dihasilkan sangat informatif. Grafik batang di sebelah kiri menunjukkan persentase data yang hilang untuk setiap kolom. Terlihat bahwa kolom Admission.Test.Score dan High.School.Percentage memiliki data hilang paling banyak, diikuti oleh kolom Age. Sementara itu, plot di sebelah kanan menunjukkan pola kombinasi data yang hilang, mengonfirmasi apa yang kami lihat dari md.pattern(). Dengan ini, kami punya gambaran jelas tentang "kesehatan" data kami.
+
+# Imputasi Data yang Hilang
+```{r}
+cekData1 <- mice(data1,m=5,maxit=50,meth='pmm',seed=500)
+summary(cekData1)
+```
+Inilah bagian inti dari pekerjaan kami. kami menggunakan fungsi mice() untuk melakukan imputasi, yaitu proses mengisi data yang hilang dengan nilai yang paling mungkin. Perintah cekData1 <- mice(data1, m=5, maxit=50, meth='pmm', seed=500) memiliki beberapa bagian penting:
+m=5: Artinya kami tidak hanya membuat satu versi dataset lengkap, melainkan lima versi. Ini adalah konsep utama dari multiple imputation, karena kami tidak bisa 100% yakin nilai mana yang benar, jadi kami membuat beberapa kemungkinan.
+maxit=50: Ini adalah jumlah iterasi atau pengulangan yang dilakukan algoritma untuk menemukan nilai isian yang paling cocok.
+meth='pmm': Ini adalah metode yang digunakan, yaitu Predictive Mean Matching. Sederhananya, metode ini akan mencari baris data lain yang paling mirip dengan baris data yang datanya hilang, lalu "meminjam" nilai dari baris yang mirip tersebut untuk mengisi kekosongan. Ini adalah metode yang bagus karena memastikan nilai isiannya masuk akal.
+seed=500: Ini digunakan agar hasil imputasi bisa diulang kembali (reproducible).
+Output panjang yang muncul setelahnya menunjukkan proses algoritma MICE bekerja dalam setiap iterasi untuk kelima set data. Setelah proses selesai, kami menjalankan summary(cekData1) yang memberikan ringkasan, termasuk matriks prediktor yang menunjukkan variabel mana yang digunakan untuk memprediksi nilai hilang di variabel lain.
+
+# Mengambil & Melihat Imputasi 1
+```{r}
+Datakomplit1 <- complete(cekData1,1)
+Datakomplit1
+```
+Setelah proses mice() selesai, kami sekarang punya lima versi dataset yang sudah lengkap. Untuk melihat hasilnya, kami perlu mengambil salah satunya. Dengan perintah Datakomplit1 <- complete(cekData1, 1), kami mengambil versi pertama dari dataset yang sudah diimputasi dan menyimpannya ke dalam variabel baru bernama Datakomplit1.
+Ketika Datakomplit1 ditampilkan, kami bisa melihat bahwa semua nilai NA yang sebelumnya ada kini sudah terisi dengan angka. Sebagai contoh, pada baris ke-3, kolom High.School.Percentage yang tadinya NA kini terisi nilai 99.80. Proses ini dilakukan untuk semua data yang hilang, sehingga kami mendapatkan dataset yang utuh.
+
+# Imputasi Data Hilang 2 (Perbandingan)
+```{r}
+cekData2 <- mice(data1,m=5,maxit=40,meth='pmm',seed=500)
+summary(cekData2)
+```
+Selanjutnya, kami melakukan proses imputasi sekali lagi dan menyimpannya di cekData2, kali ini dengan maxit=40. Ini dilakukan untuk tujuan perbandingan hasil dengan iterasi yang sedikit berbeda. Prosesnya sama persis seperti sebelumnya, hanya saja jumlah iterasinya sedikit lebih sedikit. Hasilnya kemudian diambil juga versi pertamanya dan disimpan di Datakomplit2.
+
+# Menampilkan Hasil Imputasi ke 2
+```{r}
+Datakomplit2 <- complete(cekData2,1)
+Datakomplit2
+```
+# Verifikasi Akhir: Memastikan Data Sudah Bersih
+```{r}
+md.pattern(Datakomplit1)
+```
+
+```{r}
+library(VIM)
+aggr_plot <- aggr(Datakomplit1, col=c('navyblue','red'), numbers=TRUE,
+ sortVars=TRUE, labels=names(Datakomplit1), cex.axis=.7,
+ gap=3, ylab=c("Histogram of missing data","Pattern"))
+```
+
+```{r}
+md.pattern(Datakomplit2)
+```
+
+```{r}
+library(VIM)
+aggr_plot <- aggr(Datakomplit2, col=c('navyblue','red'), numbers=TRUE,
+ sortVars=TRUE, labels=names(Datakomplit2), cex.axis=.7,
+ gap=3, ylab=c("Histogram of missing data","Pattern"))
+```
+
+Langkah terakhir dan yang paling penting adalah memastikan bahwa pekerjaan kami berhasil. kami kembali menjalankan md.pattern(Datakomplit1), aggr(Datakomplit1), md.pattern(Datakomplit2) dan aggr(Datakomplit2) pada dataset yang sudah diimputasi (Datakomplit1 dan Datakomplit2).
+Hasilnya sangat memuaskan. Output md.pattern menunjukkan pesan "No need for mice. This data set is completely observed," yang artinya tidak ada lagi data yang perlu diimputasi. Demikian pula, plot dari aggr menunjukkan satu blok biru besar yang menandakan 100% data sudah terisi dan tidak ada lagi data yang hilang. Ini adalah konfirmasi visual bahwa dataset Datakomplit1 dan Datakomplit2 sekarang sudah bersih dari nilai NA dan siap untuk analisis statistik lebih lanjut.

@@ -1,0 +1,369 @@
+---
+title: "PRAKTIKUM MINGGU 5"
+author: "Timothy Andreas"
+date: "2025-09-18"
+output:
+  word_document: default
+  pdf_document: default
+---
+
+```{r}
+library(devtools)
+library(tinytex)
+library(rmarkdown)
+```
+
+Slide 3: Scatter Plot
+
+```{r}
+data(CPS85, package =  "mosaicData")
+# membuat scatterplot dengan fungsi plot()
+plot(x = CPS85$exper, y = CPS85$wage, xlab="Experience", ylab = "Wage",
+     main = "Scatterplot Experience vs Wage", col = "blue", ylim = c(0,50))
+```
+
+Slide 4: Scatter Plot
+
+```{r}
+s1 = which(CPS85$sex == 'M')
+s2 = which(CPS85$sex == 'F')
+plot(CPS85$exper[s1], CPS85$wage[s1], 
+     xlim = range(CPS85$exper),
+     ylim = range(CPS85$wage),
+     xlab='Experience', ylab='Wage', col="blue")
+points(CPS85$exper[s2],CPS85$wage[s2], pch=2, col="red")
+#menambahkan legenda
+legend("topright", c("Male", "Female"), 
+       pch = c(1, 2), 
+       col = c("blue", "red"), 
+       title = "Sex")
+```
+
+Slide 5: Scatter Plot
+
+```{r}
+s1 = which(CPS85$sex == 'M')
+s2 = which(CPS85$sex == 'F')
+plot(CPS85$exper[s1], CPS85$wage[s1], 
+     xlim = range(CPS85$exper),
+     ylim = range(CPS85$wage),
+     xlab='Experience', ylab='Wage', col="blue")
+points(CPS85$exper[s2],CPS85$wage[s2], pch=2, col="red")
+#menambahkan legenda
+legend("topright", c("Male", "Female"), 
+       pch = c(1, 2), 
+       col = c("blue", "red"), 
+       title = "Sex")
+#menambahkan garis
+lines(range(CPS85$exper),c(9,9),lty=1)
+```
+
+Slide 6: Scatter Plot Matrix (\*)
+
+```{r}
+data(iris)
+pairs(iris[,1:4], col=iris$Species, main="Pairs Plot of Iris Data")
+legend("topright", legend=levels(iris$Species), 
+       col=1:3, pch=19, title="Species")
+
+# Soal : Tampilkan Legenda di dalam Plot tersebut serta berikan interpretasi!
+# Jawaban : 1. Iris Setosa (warna hitam) tampak jelas membentuk kelompok yang terpisah, terutama ketika dilihat dalam kombinasi antara panjang kelopak dan lebar kelopak. Artinya, Setosa dapat dengan mudah dibedakan hanya berdasarkan ukuran kelopaknya.
+# 2. Versicolor (merah) dan Virginica (hijau) menunjukkan tumpang tindih, terutama dalam variabel Sepal Length dan SepalWidth, sehingga pemisahan mereka hanya menggunakan kedua variabel ini menjadi lebih menantang.
+# 3. Namun, dalam grafik Petal Length dibandingkan dengan Petal. Width, ketiga spesies terlihat lebih terpisah dengan jelas, meskipun masih ada sedikit tumpang tindih antara Versicolor dan Virginica.
+# 4. Petal. Length dan PetalWidth menunjukkan adanya keterkaitan linear positif yang sangat mendalam. Berbagai spesies umumnya memiliki posisi yang bervariasi dalam hubungan ini. SepalLength juga menunjukkan hubungan positif dengan Petal. Length dan PetalWidth, meskipun perbedaan antar spesies tidak serupa jelasnya seperti pada petal.
+# 5. Lebar sepal menunjukkan variasi yang lebih signifikan dan tidak begitu jelas dalam membedakan spesies, meskipun Setosa terlihat cenderung memiliki lebar sepal yang lebih besar dibandingkan dengan dua spesies lainnya.
+
+```
+
+Slide 7: Line PLot (\*)
+
+```{r}
+library(dplyr)
+data(gapminder, package = "gapminder")
+gapmind = filter(gapminder, gapminder$country == "United States")
+plot(x=gapmind$year, y=gapmind$lifeExp, xlab = "Year", ylab = "Life Expectancy 
+(years)", main = "Life Expectancy in United States", col = "magenta", type ="o")
+
+y_axis <- 1:10
+plot(y_axis, main="Line Plot", xlab="index", 
+     ylab="Y", ylim=c(0,10))
+
+# Soal:  Jelaskan output yang dihasilkan dan apa beda code ini dengan code untuk data gapminder?
+# Jawaban: 1. Output yang dihasilkan dari kode y_axis adalah grafik sederhana dengan sumbu-x berupa index default (1 sampai 10) dan sumbu-y berupa nilai dari y_axis. Karena data hanya terdiri dari urutan angka dari 1 hingga 10, hasilnya adalah garis diagonal yang meningkat dari titik (1,1) ke titik (10,10).
+
+#2. Perbedaan dengan gapminder: y_axis menghasilkan grafik sederhana dari angka 1 sampai 10, sumbu-x berupa indeks (1–10), sumbu-y berupa nilai y_axis, jadi bentuknya garis lurus naik tanpa konteks data nyata.
+# gapminder menghasilkan grafik perkembangan angka harapan hidup di Amerika Serikat, sumbu-x berupa tahun, sumbu-y berupa life expectancy, bentuknya garis naik dengan titik berwarna magenta yang punya makna nyata tentang tren demografi.
+```
+
+Slide 8: Bar Chart (\*)
+
+```{r}
+data(Marriage, package="mosaicData")
+count_race <- table(Marriage$race)
+barplot(count_race, main = "Participants by race", 
+        names.arg = c("American 
+Indian","Black","Hispanic","White"), ylab="Frequency")
+
+data(Marriage, package="mosaicData")
+count_officialTitle <- table(Marriage$officialTitle)
+par(mar = c(5, 8, 4, 2)) #adjust margins
+barplot(count_officialTitle, main="Marriages by 
+officiate", 
+        names.arg=c("Reverend","Pastor","Minister","Marriage 
+Official","Elder","Circuit Judge","Chief 
+Clerk","Catholic Priest","Bishop"), horiz=TRUE, las=1, 
+        xlim=c(0,50))
+
+# Soal:  Urutkan kategori dari frekuensi tertinggi hingga terendah, serta tambahkan label pada sumbu X dan Y
+# Jawaban:
+
+# Data Marriage dari mosaicData
+data(Marriage, package="mosaicData")
+
+count_race <- table(Marriage$race)
+count_race_sorted <- sort(count_race, decreasing = TRUE)
+
+barplot(count_race_sorted,
+        main = "Participants by Race",
+        ylab = "Frequency",
+        xlab = "Race",
+        col = "lightblue")
+
+
+count_officialTitle <- table(Marriage$officialTitle)
+count_officialTitle_sorted <- sort(count_officialTitle, decreasing = TRUE)
+barplot(count_officialTitle_sorted,
+        main = "Marriages by Officiate",
+        xlab = "Frequency",
+        ylab = "Official Title",
+        horiz = TRUE,
+        las = 1,        # biar label Y horizontal enak dibaca
+        col = "lightgreen")
+```
+
+Slide 9: Stacked Bar Chart
+
+```{r}
+library(ggplot2)
+data(mpg)
+g <- sample(mpg$class)
+x <- sample(mpg$drv)
+tabl <- table(x, g)
+barplot(tabl,las=2,ylab="Count",col=c("Blue", "Green", 
+                                      "Orange"), legend.text = rownames(tabl), args.legend = 
+          list(x = "topleft"))
+
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+                 nrow = 3, ncol = 5, byrow = TRUE)
+barplot(Values, main = "total revenue", names.arg = 
+          months, xlab = "month", ylab = "revenue", col = colors)
+legend("topleft", regions, cex = .7, fill = colors)
+```
+
+Slide 10: Grouped Bar Chart (\*)
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+                 nrow = 3, ncol = 5, byrow = TRUE)
+barplot(Values, main = "total revenue", names.arg = 
+          months, xlab = "month", ylab = "revenue", col = colors, 
+        beside = TRUE)
+legend("topleft", regions, cex = .7, fill = colors)
+
+
+# Soal : Tampilan nilai dari masing-masing kategori
+# Jawaban :
+
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+                 nrow = 3, ncol = 5, byrow = TRUE)
+bp <- barplot(Values, main = "total revenue", names.arg = months,
+              xlab = "month", ylab = "revenue", col = colors, beside = TRUE)
+text(x = bp, y = Values, labels = Values, pos = 3, cex = 0.8, col = "black")
+legend("topleft", regions, cex = .7, fill = colors)
+```
+
+Slide 11: Segmented Bar Chart (\*)
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(0.2,0.3,0.2,0.4,0.2,
+                   0.3,0.5,0.5,0.3,0.2,
+                   0.5,0.2,0.3,0.3,0.6),
+                 nrow = 3, ncol = 5, byrow = TRUE)
+barplot(Values, main = "total revenue", names.arg = 
+          months, xlab = "month", ylab = "revenue", col = colors)
+legend("topleft", regions, cex = .7, fill = colors)
+
+# Soal : Tampilkan nilai dari masing-masing kategori
+# Jawaban :
+
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+
+Values <- matrix(c(0.2,0.3,0.2,0.4,0.2,
+                   0.3,0.5,0.5,0.3,0.2,
+                   0.5,0.2,0.3,0.3,0.6),
+                 nrow = 3, ncol = 5, byrow = TRUE)
+bp <- barplot(Values, main = "total revenue", names.arg = months,
+              xlab = "month", ylab = "revenue", col = colors)
+midpoints <- apply(Values, 2, function(x) cumsum(x) - x/2)
+text(x = rep(bp, each = nrow(Values)),
+     y = as.vector(midpoints),
+     labels = as.vector(Values),
+     cex = 0.8, col = "black")
+legend("topleft", regions, cex = .7, fill = colors)
+```
+
+Slide 12: Pie Chart (\*)
+
+```{r}
+labels <- c("American Indian","Black","Hispanic","White")
+count_race <- table(Marriage$race)
+percentages <- round(count_race / sum(count_race) * 100, 2) # Hitung persentase
+labwithpercent <- paste(percentages, "%", sep=" ") # Gabungkan label dengan persentase
+pie(count_race,labels = labwithpercent, col=c("green","darkgrey","orange","lightblue"))
+legend("topleft",c("American Indian","Black","Hispanic","White"), fill = 
+         c("green","darkgrey","orange","lightblue"))
+
+# Soal: Hilangkan legenda, tetapi tampilkan nama kategori tersebut di setiap partisi lingkaran
+# Jawaban : 
+
+labels <- c("American Indian","Black","Hispanic","White")
+count_race <- table(Marriage$race)
+percentages <- round(count_race / sum(count_race) * 100, 2)
+labwithpercent <- paste(labels, percentages, "%")
+pie(count_race, 
+    labels = labwithpercent, 
+    col = c("green","darkgrey","orange","lightblue"),
+    main = "Distribution by Race")
+```
+
+Slide 13: Histogram (\*)
+
+```{r}
+h <- hist(Marriage$age, ylab = "Frequency", 
+          xlab = "Age", col = "navy", ylim=c(0,35))
+text(h$mids,h$counts,labels=h$counts, 
+     adj=c(0.5, -0.5))
+
+h <- hist(Marriage$age, ylab = "Frequency", 
+          xlab = "Age", col = "navy", ylim=c(0,60), 
+          breaks = 4)
+text(h$mids,h$counts,labels=h$counts, 
+     adj=c(0.5, -0.5))
+
+# Soal : Tambahkan density plot di dalam grafik tersebut
+# Jawaban : 
+
+h <- hist(Marriage$age, 
+          ylab = "Density", 
+          xlab = "Age", 
+          col = "navy", 
+          main = "Histogram with Density", 
+          freq = FALSE)
+lines(density(Marriage$age), col = "red", lwd = 2)
+text(h$mids, h$density, labels = h$counts, adj = c(0.5, -0.5), col = "white")
+
+
+h <- hist(Marriage$age, 
+          ylab = "Density", 
+          xlab = "Age", 
+          col = "navy", 
+          main = "Histogram with Density (4 breaks)", 
+          breaks = 4, 
+          freq = FALSE)
+lines(density(Marriage$age), col = "red", lwd = 2)
+text(h$mids, h$density, labels = h$counts, adj = c(0.5, -0.5), col = "white")
+
+```
+
+Slide 14: Boxplot dan Density Plot
+
+```{r}
+# Boxplot
+data(Salaries, package="carData")
+boxplot(Salaries$salary~Salaries$rank, 
+        xlab="Rank", ylab="Salary", main="Salary 
+        distribution by rank", col = 
+          rainbow(ncol(Salaries)))
+
+# Density plot
+
+library(sm)
+data(Salaries, package="carData")
+group<-factor(Salaries$rank)
+sm.density.compare(Salaries$salary, group, xlab 
+                   = "Salary", col=rainbow(length(levels(group))))
+legend("topright", levels(group), col = 
+         rainbow(length(levels(group))), lwd = 2)
+```
+
+Slide 15: Multiple Plots
+
+```{r}
+par(mfrow=c(1,2)) #set 1 baris dan 1 kolom
+s1 = which(CPS85$sex == 'M')
+s2 = which(CPS85$sex == 'F')
+plot(CPS85$exper[s1],CPS85$wage[s1],main='Male',xlab='Experience',ylab='Wage', col="blue")
+plot(CPS85$exper[s2],CPS85$wage[s2],main='Female',xlab='Experience',ylab='Wage', col="red")
+```
+
+Slide 16: Contoh Multiple Plots (\*)
+
+```{r}
+# Install dan load package
+install.packages("carData")
+library(carData)
+
+# Gunakan data Salaries
+data("Salaries")
+  
+par(mfrow=c(2,2))
+
+# Plot 1: Histogram gaji
+hist(Salaries$salary,
+     col="skyblue", border="white",
+     main="Histogram of Salary",
+     xlab="Salary", ylab="Frequency")
+
+# Plot 2: Boxplot gaji
+boxplot(Salaries$salary,
+        col="lightgreen",
+        main="Boxplot of Salary",
+        ylab="Salary")
+
+# Plot 3: Scatter plot (Years since PhD vs Salary)
+plot(Salaries$yrs.since.phd, Salaries$salary,
+     col="purple", pch=19,
+     main="Scatter Plot: Years Since PhD vs Salary",
+     xlab="Years Since PhD", ylab="Salary")
+
+# Plot 4: Density plot gaji
+plot(density(Salaries$salary),
+     col="red", lwd=2,
+     main="Density Plot of Salary",
+     xlab="Salary")
+```
+
+Interpretasi Plot
+
+1.  Histogram Salary Sebaran gaji dosen tampak miring ke kanan, yang menunjukkan bahwa mayoritas gaji berada pada kisaran menengah hingga rendah, sementara hanya sebagian kecil dosen yang mendapatkan gaji yang sangat tinggi.
+
+2.  Boxplot Salary Rata-rata gaji dipengaruhi oleh beberapa nilai ekstrem yang tinggi, sehingga posisi median berada di bawah angka rata-rata keseluruhan. Outlier ini menggambarkan seorang profesor yang memiliki gaji yang jauh lebih tinggi dibandingkan dengan sebagian besar lainnya.
+
+3.  Scatter Plot (Years since PhD vs Salary) Ada kemungkinan bahwa semakin lama seseorang telah menerima gelar PhD, semakin besar pula pendapatannya. Namun, hubungan ini tidak bersifat linear yang sempurna, terlihat adanya variasi yang signifikan, terutama pada kelompok yang memiliki pengalaman lebih lama.
+
+4.  Density Plot Salary Kurva density menunjukkan pola distribusi gaji yang tidak simetris. Ada satu puncak utama (unimodal), tapi ekornya panjang ke kanan, konsisten dengan hasil histogram.

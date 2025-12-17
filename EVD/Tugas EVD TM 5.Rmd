@@ -1,0 +1,299 @@
+---
+title: "Tugas EVD TM 5"
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+date: "2025-09-17"
+---
+#Scatter Plot
+
+```{r}
+data(CPS85, package = 'mosaicData')
+plot(x = CPS85$exper, y = CPS85$wage, xlab="Experience", ylab = "Wage",
+     main = "Scatterplot Experience vs Wage", col = "blue", ylim = c(0,50))
+```
+```{r}
+s1 = which(CPS85$sex == "M")
+s2 = which(CPS85$sex == "F")
+plot(CPS85$exper[s1], CPS85$wage[s1],
+     xlim = range(CPS85$exper),
+     ylim = range(CPS85$wage),
+     xlab = 'Experience', ylab ='Wage', col = "blue")
+
+points(CPS85$exper[s2], CPS85$wage[s2], pch=2, col="red")
+
+#menambahan legenda
+legend('topright', c('Male','Female'), pch=c(1,2),
+       col=c('blue','red'), title = 'Sex')
+
+#menambahkan garis
+lines(range(CPS85$exper),c(9,9),lty=1)
+```
+
+#Scatter Plot Matrix
+
+```{r}
+data(iris)
+pairs(iris[,1:4], col=iris$Species, main="Pairs Plot of Iris Data")
+```
+```{r}
+data(iris)
+par(mar = c(3,0,3,0), xpd = TRUE)
+pairs(iris[,1:4], col=iris$Species, main="Pairs Plot of Iris Data")
+
+legend('topleft', c('Setosa','virginica','versicolor'), pch = c(1, 1, 1),
+       col=c('black','red', 'green'), title = 'Species',cex=0.5, horiz = TRUE) 
+
+```
+interpretasi : dari pola scatter plot tersebut. spesies Setosa sangat terpisah dari dua spsies lainnya
+
+#Line Plot
+
+```{r}
+library(dplyr)
+data(gapminder, package = "gapminder")
+gapmind = filter(gapminder, gapminder$country == "United States")
+plot(x=gapmind$year, y=gapmind$lifeExp, xlab = "Year", ylab = "Life Expectancy
+(years)", main = "Life Expectancy in United States", col = "magenta", type ="o")
+```
+```{r}
+y_axis <- 1:10
+plot(y_axis, main="Line Plot", xlab="index",
+     ylab="Y", ylim=c(0,10))
+```
+perbedaan : plot pertama memiliki garis dan berwarna pink, sedangkan plot kedua tidak memiliki garis dan tidak berwarna
+
+#Bar Chart
+
+```{r}
+data(Marriage, package="mosaicData")
+count_race <- table(Marriage$race)
+barplot(count_race, main = "Participants by race",
+ names.arg = c("American
+Indian","Black","Hispanic","White"), ylab="Frequency")
+```
+
+```{r}
+data(Marriage, package="mosaicData")
+count_officialTitle <- table(Marriage$officialTitle)
+par(mar = c(5, 8, 4, 2)) #adjust margins
+barplot(count_officialTitle, main="Marriages by
+officiate",
+names.arg=c("Reverend","Pastor","Minister","Marriage
+Official","Elder","Circuit Judge","Chief
+Clerk","Catholic Priest","Bishop"), horiz=TRUE, las=1,
+xlim=c(0,50))
+```
+
+```{r}
+data(Marriage, package="mosaicData")
+count_officialTitle <- table(Marriage$officialTitle)
+sorted_titles <- sort(count_officialTitle, decreasing = FALSE)
+par(mar = c(5, 8, 4, 2)) #adjust margins
+barplot(sorted_titles, main="Marriages by
+officiate",
+horiz=TRUE, las=1,
+xlim=c(0,50), xlab = "Marriages", ylab = "Title")
+```
+#Stacked Bar Chart
+
+```{r}
+library(ggplot2)
+data(mpg)
+g <- sample(mpg$class)
+x <- sample(mpg$drv)
+tabl <- table(x, g)
+barplot(tabl,las=2,ylab="Count",col=c("Blue", "Green",
+"Orange"), legend.text = rownames(tabl), args.legend =
+list(x = "topleft"))
+```
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+nrow = 3, ncol = 5, byrow = TRUE)
+barplot(Values, main = "total revenue", names.arg =
+months, xlab = "month", ylab = "revenue", col = colors)
+legend("topleft", regions, cex = .7, fill = colors)
+```
+#Grouped Bar Chart
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+nrow = 3, ncol = 5, byrow = TRUE)
+
+barplot(Values, main = "total revenue", names.arg =
+months, xlab = "month", ylab = "revenue", col = colors,
+beside = TRUE)
+
+legend("topleft", regions, cex = .7, fill = colors)
+```
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+
+Values <- matrix(c(2,9,3,11,9,4,8,7,3,12,5,2,8,10,11),
+nrow = 3, ncol = 5, byrow = TRUE)
+
+bp <- barplot(Values, main = "total revenue", names.arg =
+months, xlab = "month", ylab = "revenue", col = colors,
+beside = TRUE)
+
+legend("topleft", regions, cex = .7, fill = colors)
+
+text(x = bp, y = Values, label = Values, pos = 3, cex = 0.8)
+```
+#Segmented Bar Chart
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(0.2,0.3,0.2,0.4,0.2,
+ 0.3,0.5,0.5,0.3,0.2,
+0.5,0.2,0.3,0.3,0.6),
+ nrow = 3, ncol = 5, byrow = TRUE)
+barplot(Values, main = "total revenue", names.arg =
+months, xlab = "month", ylab = "revenue", col = colors)
+legend("topleft", regions, cex = .7, fill = colors)
+```
+
+```{r}
+colors = c("green","orange","brown")
+months <- c("Mar","Apr","May","Jun","Jul")
+regions <- c("East","West","North")
+Values <- matrix(c(0.2,0.3,0.2,0.4,0.2,
+ 0.3,0.5,0.5,0.3,0.2,
+0.5,0.2,0.3,0.3,0.6),
+ nrow = 3, ncol = 5, byrow = TRUE)
+ bp <- barplot(Values, main = "total revenue", names.arg =
+months, xlab = "month", ylab = "revenue", col = colors)
+legend("topleft", regions, cex = .7, fill = colors)
+midpoints <- apply(Values, 2, function(x) cumsum(x) - x/2)
+text(x = rep(bp, each = nrow(Values)),
+     y = midpoints,
+     labels = Values,
+     cex = 0.7)
+```
+#Pie Chart
+
+```{r}
+labels <- c("American Indian","Black","Hispanic","White")
+count_race <- table(Marriage$race)
+percentages <- round(count_race / sum(count_race) * 100, 2) # Hitung persentase
+labwithpercent <- paste(percentages, "%", sep=" ") # Gabungkan label dengan persentase
+pie(count_race,labels = labwithpercent, col=c("green","darkgrey","orange","lightblue"))
+legend("topleft",c("American Indian","Black","Hispanic","White"), fill =
+c("green","darkgrey","orange","lightblue"))
+
+```
+
+```{r}
+labels <- c("American Indian","Black","Hispanic","White")
+count_race <- table(Marriage$race)
+percentages <- round(count_race / sum(count_race) * 100, 2) # Hitung persentase
+labwithpercent <- paste(labels, percentages, "%", sep=" ") # Gabungkan label dengan persentase
+pie(count_race,labels = labwithpercent, col=c("green","darkgrey","orange","lightblue"))
+```
+
+```{r}
+h <- hist(Marriage$age, ylab = "Frequency",
+xlab = "Age", col = "navy", ylim=c(0,35))
+text(h$mids,h$counts,labels=h$counts,
+adj=c(0.5, -0.5))
+
+```
+
+```{r}
+h <- hist(Marriage$age, ylab = "Frequency",
+xlab = "Age", col = "navy", ylim=c(0,35))
+text(h$mids,h$counts,labels=h$counts,
+adj=c(0.5, -0.5))
+
+d <- density(Marriage$age)
+d$y <- d$y * diff(h$breaks[1:2]) * length(Marriage$age)
+
+lines(d, col = "red", lwd = 2)
+```
+
+```{r}
+h <- hist(Marriage$age, ylab = "Frequency",
+xlab = "Age", col = "navy", ylim=c(0,60),
+breaks = 4)
+text(h$mids,h$counts,labels=h$counts,
+adj=c(0.5, -0.5))
+```
+#Boxplot
+
+```{r}
+data(Salaries, package="carData")
+boxplot(Salaries$salary~Salaries$rank,
+xlab="Rank", ylab="Salary", main="Salary
+distribution by rank", col =
+rainbow(ncol(Salaries)))
+
+```
+#Denstiy Plot
+
+```{r}
+library("sm")
+data(Salaries, package="carData")
+group<-factor(Salaries$rank)
+sm.density.compare(Salaries$salary, group, xlab
+= "Salary", col=rainbow(length(levels(group))))
+legend("topright", levels(group), col =
+rainbow(length(levels(group))), lwd = 2)
+
+```
+#Multiple Plot
+
+```{r}
+data(CPS85, package = 'mosaicData')
+par(mfrow=c(1,2)) #set 1 baris dan 1 kolom
+s1 = which(CPS85$sex == 'M')
+s2 = which(CPS85$sex == 'F')
+plot(CPS85$exper[s1],CPS85$wage[s1],main='Male',xlab='Experience',ylab='Wage', col="blue")
+plot(CPS85$exper[s2],CPS85$wage[s2],main='Female',xlab='Experience',ylab='Wage', col="red")
+```
+
+```{r}
+data(Salaries, package = 'carData')
+par(mfrow=c(2,2))
+
+h <- hist(Salaries$salary, ylab = "Frequency", main = "distribution of salary",
+xlab = "salary", col = "navy", ylim=c(0,35))
+text(h$mids,h$counts,labels=h$counts,
+adj=c(0.5, -0.5))
+
+data(Salaries, package="carData")
+boxplot(Salaries$yrs.service
+, ylab="Years of service", main="distribution of years in service", col =
+rainbow(ncol(Salaries)))
+
+plot(x = Salaries$yrs.service, y = Salaries$salary, xlab="years in service", ylab = "salary",
+     main = "Scatterplot of years in service and salary", col = "blue")
+
+library("sm")
+group<-factor(Salaries$rank)
+sm.density.compare(Salaries$salary, group, xlab
+= "Salary", col=rainbow(length(levels(group))))
+legend("topright", levels(group), col =
+rainbow(length(levels(group))), lwd = 2)
+
+```
+
+1. Histogram ini menunjukkan Distribusi cenderung kanan (right-skewed), menunjukkan bahwa ada sejumlah kecil orang dengan gaji sangat tinggi (outlier). ini berarti rata-rata gaji bisa lebih tinggi dari median karena efek outlie
+
+2. Boxplot memperlihatkan Kotak (interquartile range) menunjukkan sebaran mayoritas data berada antara sekitar 5 hingga 25 tahun.
+
+3. Plot ini menunjukkan Ada tren naik secara umum: semakin lama seseorang bekerja, cenderung gajinya lebih tinggi. Namun, hubungannya tidak linear sempurna — terlihat banyak variasi, terutama untuk yang memiliki masa kerja lebih dari 20 tahun.
+
+4. Grafik ini menunjukkan Kurva untuk Professor berada lebih ke kanan. artinya profesor cenderung memiliki gaji lebih tinggi dibanding jabatan lainnya.

@@ -1,0 +1,200 @@
+---
+title: "Class Activity Outlier"
+output:
+  word_document: default
+  html_document: default
+date: "2025-10-23"
+---
+
+
+```{r cars}
+library(dplyr)
+library(outliers)
+```
+
+```{r}
+setwd("D:/SEM 3/EVD")
+data1 <- read.csv("student_admission_record_dirty.csv", na.strings = c("", " ", "NA"))
+str(data1)
+```
+
+```{r}
+summary(data1)
+```
+
+karena variabel name memiliki banyak nilai yang unik yang tidak cocok dengan model train compare, hapus variabel tersebut
+```{r}
+data1 <- select(data1, -Name)
+str(data1)
+```
+
+## cek missing value dalam dataset
+```{r}
+colSums(is.na(data1))
+```
+
+sebelum melakukan impputasi, periksa distribusi data dari setiap  variabel
+
+## mememriksa distribusi dari variabel numerik
+```{r}
+par(mfrow=c(2,2))
+hist(data1$Age)
+hist(data1$Admission.Test.Score)
+hist(data1$High.School.Percentage)
+```
+
+karena distribusi data dari variabel numerik tidak mengikuti distribusi apapun maka sebaiknya nilai missing value digantikan dengan median karena nilai median tidak mudah terpengaruh oleh outlier 
+
+
+## mengganti nilai missing value dengan nilai median karena lebih representatif dari yang lain
+```{r}
+data1$Age[is.na(data1$Age)] <- median(data1$Age, na.rm = TRUE)
+data1$Admission.Test.Score[is.na(data1$Admission.Test.Score)] <- median(data1$Admission.Test.Score, na.rm = TRUE)
+data1$High.School.Percentage[is.na(data1$High.School.Percentage)] <- median(data1$High.School.Percentage, na.rm = TRUE)
+```
+
+## mememriksa distribusi dari variabel numerik setelah imputasi
+```{r}
+par(mfrow=c(2,2))
+hist(data1$Age)
+hist(data1$Admission.Test.Score)
+hist(data1$High.School.Percentage)
+```
+
+Berdasarkan grafik di atas, imputasi  missing value dengan median tidak mengubah distribusi data secara signifikan, sehingga data tetap merepresentasikan populasi secara valid.
+
+## memeriksa distribusi variabel Kategorik
+```{r}
+par(mfrow=c(2,2))
+barplot(table(data1$Gender), main = "Bar Chart dari Gender")
+barplot(table(data1$City), main = "Bar Chart dari City")
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+
+variabel-variabel tersebut tidak memiliki mean dan median karena varibel-variabel tersebut bertipe kategorial, sehingga untuk mengimputasi variabel tersebut kita menggunakan modus
+
+## mengimputasi dengan nilai modus karena bertipe kategorial
+```{r}
+data1$Gender[is.na(data1$Gender)] <- names(sort(table(data1$Gender), decreasing = TRUE)[1])
+data1$City[is.na(data1$City)] <- names(sort(table(data1$City), decreasing = TRUE)[1])
+data1$Admission.Status[is.na(data1$Admission.Status)] <- names(sort(table(data1$Admission.Status), decreasing = TRUE)[1])
+```
+
+## memeriksa distribusi variabel Kategorik
+```{r}
+par(mfrow=c(2,2))
+barplot(table(data1$Gender), main = "Bar Chart dari Gender")
+barplot(table(data1$City), main = "Bar Chart dari City")
+barplot(table(data1$Admission.Status), main = "Bar Chart dari Admission Status")
+```
+
+Berdasarkan grafik di atas, imputasi  missing value dengan modus tidak mengubah distribusi data secara signifikan, sehingga data tetap merepresentasikan populasi secara valid.
+
+terdapat 2 cara untuk mengecek outlier dari suatu data. dengan pendekatan grafis dan pendekatan statistik
+## cek outlier dengan pendekatan grafis
+```{r}
+par(mfrow=c(2,2))
+boxplot(data1$Age)
+boxplot(data1$Admission.Test.Score)
+boxplot(data1$High.School.Percentage)
+```
+
+
+## cek outlier dari variabel Age dengan pendekatan statistik
+```{r}
+grubbs.test(data1$Age)
+grubbs.test(data1$High.School.Percentage)
+grubbs.test(data1$Admission.Test.Score)
+```
+
+dari 2 teknik pemeriksaan outlier di atas dapat disimpulkan bahwa data diatas memiliki outlier.
+
+salah satu cara untuk menghilangkan outier adaalah dengan menghapus data outlier tersebut
+## menghapus outlier variabel Age
+```{r}
+q1 <- quantile(data1$Age, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$Age, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(Age <= upper & Age >= lower)
+```
+
+## menghapus outlier variabel Admission.Test.Score
+```{r}
+q1 <- quantile(data1$Admission.Test.Score, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$Admission.Test.Score, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(Admission.Test.Score <= upper & Admission.Test.Score >= lower)
+```
+
+## menghapus outlier variabel High.School.Percentage
+```{r}
+q1 <- quantile(data1$High.School.Percentage, 0.25,na.rm = TRUE)
+q3 <- quantile(data1$High.School.Percentage, 0.75, na.rm = TRUE)
+iqr <- q3-q1
+lower <- q1 - (iqr*1.5)
+upper <- q3 + (iqr*1.5)
+data1 <- data1 %>%
+  filter(High.School.Percentage <= upper & High.School.Percentage >= lower)
+```
+
+## cek outlier dengan pendekatan grafis
+```{r}
+par(mfrow=c(2,2))
+boxplot(data1$Age)
+boxplot(data1$Admission.Test.Score)
+boxplot(data1$High.School.Percentage)
+```
+
+## cek outlier dari variabel Age dengan pendekatan statistik
+```{r}
+grubbs.test(data1$Age)
+grubbs.test(data1$High.School.Percentage)
+grubbs.test(data1$Admission.Test.Score)
+```
+## periksa outlier dengan statistika deskriptif
+```{r}
+summary(data1)
+```
+
+secara statistik dan secara grafik, dataset diatas sudah bersih dari outlier. akan tetapi, dari statistik deskriptif diatas nilai untuk variabel High.School.Percentage seharusnya tidak ada yang melebihi 100. sehingga data yang melebihi seratus juga termasuk outlier. jadi data tersebut harus dihapus
+
+## menghapus nilai variabel High.School.Percent yang lebih dari 100 dan kurang dari 0
+```{r}
+data1 <- data1 %>%
+  filter(High.School.Percentage <= 100 & High.School.Percentage >= 0)
+```
+
+## cek outlier dengan pendekatan grafis
+```{r}
+par(mfrow=c(2,2))
+boxplot(data1$Age)
+boxplot(data1$Admission.Test.Score)
+boxplot(data1$High.School.Percentage)
+```
+
+## cek outlier dari variabel Age dengan pendekatan statistik
+```{r}
+grubbs.test(data1$Age)
+grubbs.test(data1$High.School.Percentage)
+grubbs.test(data1$Admission.Test.Score)
+```
+
+## periksa outlier dengan statistika deskriptif
+```{r}
+summary(data1)
+```
+## mememriksa distribusi dari variabel numerik setelah outlier dihapuskan
+```{r}
+par(mfrow=c(2,2))
+hist(data1$Age)
+hist(data1$Admission.Test.Score)
+hist(data1$High.School.Percentage)
+```
+
+Setelah outlier dihapuskan, distribusi data dari variabel numerik menjadi lebih normal dan tidak lagi menunjukkan pencilan ekstrem yang dapat memengaruhi analisis statistik. 
